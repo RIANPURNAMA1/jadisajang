@@ -85,7 +85,7 @@ mkdir -p /var/www/jadisajang && chown ajs:ajs /var/www/jadisajang
 **[ajs]**
 
 ```bash
-git clone https://github.com/NAMA_AKUN/NAMA_REPO.git /var/www/jadisajang
+git clone https://github.com/RIANPURNAMA1/jadisajang.git /var/www/jadisajang
 ```
 
 Ketik `exit` untuk kembali ke root.
