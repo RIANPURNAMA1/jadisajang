@@ -1,0 +1,32 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment (jangan di-commit)
+.env
+.env.*
+!.env.example
+
+# Sesi login WhatsApp (rahasia, jangan di-commit)
+.wa-session/
+
+# Video yang diunggah admin (disimpan di server, bukan di repo)
+storage/video/*
+!storage/video/.gitkeep
+
+# Bukti pembayaran konsultasi online (data peserta, jangan di-commit)
+storage/bukti-bayar/*
+!storage/bukti-bayar/.gitkeep
+storage/thumbnail/*
+!storage/thumbnail/.gitkeep
+# Foto profil peserta (data pribadi, jangan di-commit)
+storage/foto-profil/*
+!storage/foto-profil/.gitkeep
+
+storage/permintaan-fitur/*
+
+# Dokumen internal salinan BDK, jangan masuk repository publik
+docs/
+PRISMA_COMMANDS.md

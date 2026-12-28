@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademi #JadiSajang — Segera Hadir</title>
+<meta name="description" content="Akademi #JadiSajang segera hadir. Tempat belajar jadi sajang: pemilik usaha.">
+<meta property="og:title" content="Akademi #JadiSajang — Segera Hadir">
+<meta property="og:description" content="Tempat belajar jadi sajang: pemilik usaha.">
+<meta name="theme-color" content="#004ca9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3h26v26L18 14z' fill='%23004ca9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Noto+Sans+KR:wght@500;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #004ca9;
+    --blue-deep: #00275a;
+    --bg: #f5f7fb;
+    --ink: #0b0f17;
+    --muted: #525b6c;
+    --line: #dbe1ec;
+    --field: #ffffff;
+    --accent: #004ca9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070b14;
+      --ink: #f2f4f8;
+      --muted: #a3adc0;
+      --line: #1f293d;
+      --field: #0e1524;
+      --accent: #6ea8ff;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  .kr { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+
+  /* Panah besar di pojok, gema dari logo */
+  .corner {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(46vw, 620px);
+    aspect-ratio: 1;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 63% 26%);
+    z-index: 0;
+    animation: fly 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes fly { from { transform: translate(40%, -40%); } }
+
+  header, main, footer {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, 100% - 48px);
+    margin-inline: auto;
+  }
+  header { padding-top: 28px; }
+  header img { width: 190px; height: auto; display: block; }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 64px;
+    align-items: center;
+    padding-block: 56px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .status::before {
+    content: "";
+    width: 28px; height: 3px;
+    background: currentColor;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+  .lead {
+    margin-top: 24px;
+    max-width: 46ch;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .lead b { color: var(--ink); font-weight: 600; }
+
+  .countdown { display: flex; gap: 28px; margin-top: 32px; }
+  .countdown strong { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: .85rem; color: var(--muted); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 6px;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Kartu nama */
+  .studio { perspective: 1200px; max-width: 460px; width: 100%; justify-self: end; }
+  .card {
+    aspect-ratio: 1.7;
+    border-radius: 14px;
+    background: #fff;
+    color: #0b0f17;
+    padding: 7% 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,25,70,.08), 0 40px 70px -28px rgba(0,25,70,.45);
+    transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -10deg));
+    transition: transform .25s ease-out;
+    container-type: inline-size;
+  }
+  .card::after {
+    content: "사장";
+    font: 900 34cqw/1 "Noto Sans KR", "Malgun Gothic", sans-serif;
+    position: absolute;
+    right: -2cqw; bottom: -7cqw;
+    color: var(--blue);
+    opacity: .09;
+    pointer-events: none;
+  }
+  .card img { width: 40%; height: auto; }
+  .card .name { font-size: 8cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .card .role { font-size: 3.8cqw; color: #525b6c; overflow-wrap: anywhere; }
+  .card .role .kr { color: var(--blue); font-weight: 900; margin-right: .5em; }
+
+  .form { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form p { grid-column: 1 / -1; font-weight: 600; }
+  .form label { font-size: .85rem; color: var(--muted); display: grid; gap: 4px; }
+  .form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 20px;
+    font-size: .875rem;
+    color: var(--muted);
+  }
+
+  .rise { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+  .d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  @media (max-width: 900px) {
+    .corner { width: 38vw; }
+    main { grid-template-columns: 1fr; gap: 48px; padding-block: 40px; }
+    .studio { justify-self: start; }
+    header img { width: 160px; }
+  }
+  @media (max-width: 420px) {
+    .form { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="corner" aria-hidden="true"></div>
+
+  <header>
+    <picture>
+      <source srcset="assets/logo-gelap.png" media="(prefers-color-scheme: dark)">
+      <img src="assets/logo.png" width="400" height="108" alt="Akademi #JadiSajang">
+    </picture>
+  </header>
+
+  <main>
+    <section>
+      <p class="status rise">Segera hadir</p>
+      <h1 class="rise d1">Saatnya kamu<br>jadi <em>sajang.</em></h1>
+      <p class="lead rise d2"><b><span class="kr" lang="ko">사장</span> (sajang)</b> artinya bos, pemilik usaha. Akademi #JadiSajang sedang kami siapkan untuk kamu yang ingin punya usaha sendiri.</p>
+
+      <div class="countdown" id="countdown" hidden>
+        <div><strong id="cd-d">0</strong><span>hari</span></div>
+        <div><strong id="cd-h">0</strong><span>jam</span></div>
+        <div><strong id="cd-m">0</strong><span>menit</span></div>
+        <div><strong id="cd-s">0</strong><span>detik</span></div>
+      </div>
+
+      <div class="actions rise d3">
+        <a class="btn primary" id="wa" hidden target="_blank" rel="noopener">Kabari saya lewat WhatsApp</a>
+        <a class="btn" href="https://bisnisdikorea.com" target="_blank" rel="noopener">Lihat program Bisnis di Korea</a>
+      </div>
+    </section>
+
+    <section class="studio rise d2" aria-label="Coba kartu nama sajang">
+      <div class="card" id="card">
+        <img src="assets/logo.png" width="400" height="108" alt="">
+        <div>
+          <div class="name" id="out-name">Nama Kamu</div>
+          <div class="role"><span class="kr" lang="ko">사장</span><span id="out-biz">Sajang · Usaha Impianmu</span></div>
+        </div>
+      </div>
+
+      <form class="form" onsubmit="return false">
+        <p>Coba dulu kartu nama sajang-mu.</p>
+        <label>Namamu
+          <input id="in-name" maxlength="28" autocomplete="name" placeholder="Budi Santoso">
+        </label>
+        <label>Usaha impianmu
+          <input id="in-biz" maxlength="32" autocomplete="off" placeholder="Warung Nusantara">
+        </label>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Akademi #JadiSajang</footer>
+
+<script>
+  // ISI DI SINI
+  const CONFIG = {
+    launchDate: "",  // contoh: "2027-03-01T09:00:00+07:00". Kosong = hitung mundur disembunyikan.
+    whatsapp: "",    // contoh: "62812xxxxxxxx". Kosong = tombol WhatsApp disembunyikan.
+  };
+
+  const $ = (id) => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
+
+  if (CONFIG.whatsapp) {
+    $("wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+      encodeURIComponent("Halo, kabari saya saat Akademi #JadiSajang dibuka.");
+    $("wa").hidden = false;
+  }
+
+  const target = Date.parse(CONFIG.launchDate);
+  if (target > Date.now()) {
+    const tick = () => {
+      const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      $("cd-d").textContent = Math.floor(s / 86400);
+      $("cd-h").textContent = Math.floor(s / 3600) % 24;
+      $("cd-m").textContent = Math.floor(s / 60) % 60;
+      $("cd-s").textContent = s % 60;
+    };
+    tick();
+    setInterval(tick, 1000);
+    $("countdown").hidden = false;
+  }
+
+  // Kartu nama: hanya tampil di layar, tidak dikirim ke mana pun.
+  const sync = () => {
+    $("out-name").textContent = $("in-name").value.trim() || "Nama Kamu";
+    $("out-biz").textContent = "Sajang · " + ($("in-biz").value.trim() || "Usaha Impianmu");
+  };
+  $("in-name").addEventListener("input", sync);
+  $("in-biz").addEventListener("input", sync);
+
+  const card = $("card");
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    card.parentElement.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.setProperty("--ry", Math.max(-12, Math.min(12, x * 16)) + "deg");
+      card.style.setProperty("--rx", Math.max(-12, Math.min(12, -y * 16)) + "deg");
+    });
+    card.parentElement.addEventListener("pointerleave", () => card.removeAttribute("style"));
+  }
+</script>
+</body>
+</html>

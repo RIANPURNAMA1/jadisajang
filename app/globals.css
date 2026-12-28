@@ -1,0 +1,510 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  color: #00275a;
+}
+
+/* Tema gelap dashboard peserta: samakan latar html/body (overscroll, area di luar wrapper)
+   dan beri warna dasar untuk kontrol form yang tidak punya kelas warna sendiri. */
+html:has(#peserta-root.dark),
+html:has(#peserta-root.dark) body {
+  background: #000000;
+  color: #f1f5f9;
+}
+
+#peserta-root.dark
+  :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
+  background-color: #000000;
+  color: #f1f5f9;
+  border-color: #3f3f46;
+}
+
+#peserta-root.dark :is(input, textarea)::placeholder {
+  color: #64748b;
+}
+
+.hero-bg {
+  background:
+    linear-gradient(90deg, rgba(0, 39, 90, 0.55) 0%, rgba(0, 76, 169, 0.76) 55%, rgba(0, 39, 90, 0.55) 100%),
+    linear-gradient(135deg, rgba(0, 76, 169, 0.651), rgba(0, 39, 90, 0.4));
+}
+
+/* Hero satu layar penuh */
+.hero-screen {
+  min-height: 100vh; /* fallback browser lama */
+  min-height: 100svh; /* akurat di HP */
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #2f80ed;
+  outline-offset: 3px;
+}
+
+/* Parallax video hero */
+.hero-video {
+  top: -15%;
+  height: 130%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    transform: none !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animasi Masuk Profesional */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroZoomIn {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fade-down,
+.animate-fade-down {
+  animation: fadeDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out both;
+}
+
+.animate-hero-zoom {
+  animation: heroZoomIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger delay classes */
+.d1 {
+  animation-delay: 150ms !important;
+}
+.d2 {
+  animation-delay: 300ms !important;
+}
+.d3 {
+  animation-delay: 450ms !important;
+}
+.d4 {
+  animation-delay: 600ms !important;
+}
+.d5 {
+  animation-delay: 750ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-down,
+  .animate-fade-down,
+  .fade-in,
+  .animate-hero-zoom,
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+
+/* Border gradasi bergerak + glow */
+.badge-glow {
+  background: linear-gradient(90deg, #00275a, #2f80ed, #00275a);
+  background-size: 200% 100%;
+  animation: badge-border 4s linear infinite;
+  box-shadow:
+    0 0 12px rgba(0, 39, 90, 0.45),
+    0 0 22px rgba(47, 128, 237, 0.35);
+}
+
+@keyframes badge-border {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Kilau diagonal */
+.badge-shine {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: badge-shine 3s ease-in-out infinite;
+}
+
+@keyframes badge-shine {
+  0% {
+    left: -60%;
+  }
+  60%,
+  100% {
+    left: 130%;
+  }
+}
+
+/* Border gradasi bergerak + glow */
+.badge-glow {
+  background: linear-gradient(90deg, #00275a, #2f80ed, #00275a);
+  background-size: 200% 100%;
+  animation: badge-border 4s linear infinite;
+  box-shadow:
+    0 0 12px rgba(0, 39, 90, 0.45),
+    0 0 22px rgba(47, 128, 237, 0.35);
+}
+
+@keyframes badge-border {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Kilau diagonal */
+.badge-shine {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: badge-shine 3s ease-in-out infinite;
+}
+
+@keyframes badge-shine {
+  0% {
+    left: -60%;
+  }
+  60%,
+  100% {
+    left: 130%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-glow,
+  .badge-shine {
+    animation: none;
+  }
+}
+
+.card-soft {
+  box-shadow: 0 0 10px rgba(0, 39, 90, 0.18);
+}
+/* Animasi masuk dashboard admin */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  animation: reveal-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.draw-line {
+  stroke-dasharray: 1;
+  animation: draw-line 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+.fade-in {
+  animation: fade-in 0.9s ease-out 0.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .draw-line,
+  .fade-in {
+    animation: none;
+  }
+  .draw-line {
+    stroke-dasharray: none;
+  }
+}
+
+/* Tooltip sidebar admin */
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translate(-6px, -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.tip-in {
+  animation: tip-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip-in {
+    animation: none;
+    transform: translateY(-50%);
+  }
+}
+
+/* Border berkilau yang berputar mengelilingi kartu (hanya tema gelap peserta). */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.dark .glow-border::before,
+.dark .glow-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(56, 189, 248, 0.25) 280deg,
+    #7dd3fc 330deg,
+    #ffffff 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: glow-spin 4s linear infinite;
+}
+
+/* Lapisan kedua: pendar lembut di sekitar garis */
+.dark .glow-border::after {
+  filter: blur(7px);
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .glow-border::before,
+  .dark .glow-border::after {
+    animation: none;
+  }
+}
+
+/* Editor deskripsi (BlockNote) di halaman admin Dokumentasi */
+.bn-tulis .bn-editor { min-height: 220px; }
+.bn-baca .bn-editor { padding-inline: 0.5rem; }
+.bn-baca .bn-container { --bn-colors-editor-background: transparent; }
+
+/* ───────────── Beranda #JadiSajang ───────────── */
+
+.stabilo {
+  /* Lebih pendek dari kotak barisnya supaya tidak menutupi ekor huruf baris di atas */
+  background: linear-gradient(#ffd633, #ffd633) 0 78% / 100% 76% no-repeat;
+  color: #0b0f17;
+  padding: 0 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.tombol-daftar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.6rem;
+  background: #ffd633;
+  color: #0b0f17;
+  padding: 1rem 1.6rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.tombol-daftar:hover { background: #ffe26b; }
+.tombol-daftar:active { transform: translateY(2px); }
+.tombol-daftar svg { transition: transform 0.2s; }
+.tombol-daftar:hover svg { transform: translateX(4px); }
+.tombol-daftar:focus-visible { outline: 3px solid #6ea8ff; outline-offset: 3px; }
+
+/* Toko: denah dan rangka memakai gambar yang sama, hanya garisnya */
+.toko-denah :is(rect, path, circle) {
+  fill: none;
+  stroke: #004ca9;
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+.toko-rangka :is(rect, path, circle) {
+  fill: #ffffff;
+  stroke: #00275a;
+  stroke-width: 3;
+}
+.toko-rangka [fill="none"] { fill: none; }
+
+/* Denah di atas latar biru (halaman daftar) */
+.panel-biru .toko-denah :is(rect, path, circle) { stroke: #ffffff; }
+
+/* Plat "buka" berayun pelan saat halaman dibuka */
+.toko-buka .toko-plat {
+  transform-origin: 422px 256px;
+  animation: plat-ayun 1.8s ease-out 0.5s both;
+}
+@keyframes plat-ayun {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(9deg); }
+  45% { transform: rotate(-6deg); }
+  70% { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Tepi bawah struk bergerigi */
+.struk {
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 20px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 20px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toko-buka .toko-plat { animation: none; }
+  .tombol-daftar, .tombol-daftar svg { transition: none; }
+}
+
+/* ───────────── Ruang member: gaya aplikasi belajar, warna AJS (biru, navy, kuning) ───────────── */
+.kartu-biru { background: linear-gradient(135deg, #0a62cc, #004ca9); box-shadow: 0 16px 28px -14px rgba(0, 76, 169, 0.75); }
+.kartu-navy { background: linear-gradient(135deg, #0a3d7a, #00275a); box-shadow: 0 16px 28px -14px rgba(0, 39, 90, 0.75); }
+.kartu-kuning { background: linear-gradient(135deg, #ffe26b, #ffd633); color: #0b0f17; box-shadow: 0 16px 28px -14px rgba(214, 160, 0, 0.75); }
+.tombol-kuning { background: #ffd633; color: #0b0f17; box-shadow: 0 12px 22px -12px rgba(214, 160, 0, 0.9); }
+.tombol-kuning:hover { background: #ffe26b; }
+.tombol-kuning:disabled { background: #e2e8f0; color: #64748b; box-shadow: none; }
+.dark .tombol-kuning:disabled { background: #1c1c1f; color: #94a3b8; }
+.lembut { box-shadow: 0 10px 30px -18px rgba(0, 39, 90, 0.45); }
+/* Garis kotak-kotak halus, memudar ke arah kiri bawah. Ditaruh di bawah isi kartu. */
+.garis-kotak::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(120% 120% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: radial-gradient(120% 120% at 100% 0%, #000 20%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* ───────────── Beranda: huruf sistem dan tombol gaya halaman penawaran ───────────── */
+.beranda { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.beranda .stabilo { background: #ffd633; padding: 0 0.15em; }
+.beranda .tombol-daftar { border-radius: 4px; padding: 15px 16px; font-size: 1.125rem; line-height: 27px; font-weight: 600; }
+.beranda section > .tombol-daftar, .beranda header > .tombol-daftar { display: flex; }
