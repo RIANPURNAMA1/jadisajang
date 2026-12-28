@@ -642,7 +642,7 @@ function PendaftaranList() {
         return;
       }
       await buatPdfAkun(json.data);
-      alert(`Berhasil generate ${json.data.length} akun. Password: jadisajang2026`);
+      alert(`Berhasil generate ${json.data.length} akun. Password tiap peserta ada di PDF yang terunduh. Simpan baik-baik, karena password tidak bisa ditampilkan lagi.`);
     } catch {
       alert("Gagal generate akun. Coba lagi.");
     } finally {

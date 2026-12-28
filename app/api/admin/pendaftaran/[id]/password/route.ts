@@ -1,13 +1,8 @@
-import { randomInt } from "crypto";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import prisma from "@/lib/db";
 import { requireAdmin } from "@/lib/guard";
-
-// Tanpa karakter yang mudah tertukar (0/O, 1/l/I).
-const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-const generate = (len = 10) =>
-  Array.from({ length: len }, () => CHARS[randomInt(CHARS.length)]).join("");
+import { passwordAcak } from "@/lib/password-acak";
 
 // ─── POST — reset password peserta; password baru dikembalikan sekali ───
 export async function POST(_req: Request, { params }: { params: { id: string } }) {
@@ -20,7 +15,7 @@ export async function POST(_req: Request, { params }: { params: { id: string } }
       return NextResponse.json({ success: false, error: "ID tidak valid." }, { status: 400 });
     }
 
-    const password = generate();
+    const password = passwordAcak();
     const { count } = await prisma.pendaftaran.updateMany({
       where: { id },
       data: { password: await bcrypt.hash(password, 10) },

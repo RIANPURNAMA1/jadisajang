@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import prisma from "@/lib/db";
 import { requireAdmin } from "@/lib/guard";
-
-// Password default yang sama untuk semua akun hasil generate.
-const PASSWORD_DEFAULT = "jadisajang2026";
+import { passwordAcak } from "@/lib/password-acak";
 
 // ─── GET — jumlah peserta (total dan yang belum punya akun) ───
 export async function GET() {
@@ -23,29 +21,32 @@ export async function GET() {
   }
 }
 
-// ─── POST — set password default HANYA untuk peserta yang belum punya akun ───
-// Peserta yang sudah punya password tidak disentuh sama sekali.
+// ─── POST — buat password acak HANYA untuk peserta yang belum punya akun ───
+// Peserta yang sudah punya password tidak disentuh sama sekali. Password asli hanya
+// dikembalikan sekali di sini (untuk PDF); yang tersimpan di database hanya hash-nya.
 export async function POST() {
   try {
     if (!(await requireAdmin())) {
       return NextResponse.json({ success: false, error: "Tidak terautentikasi." }, { status: 401 });
     }
 
-    const hash = await bcrypt.hash(PASSWORD_DEFAULT, 10);
     const targets = await prisma.pendaftaran.findMany({
       where: { password: null },
       select: { id: true, nama: true, email: true, whatsapp: true },
       orderBy: { id: "asc" },
     });
 
-    if (targets.length > 0) {
-      await prisma.pendaftaran.updateMany({
-        where: { id: { in: targets.map((t) => t.id) }, password: null },
-        data: { password: hash },
+    const akun: ((typeof targets)[number] & { password: string })[] = [];
+    for (const t of targets) {
+      const password = passwordAcak();
+      const { count } = await prisma.pendaftaran.updateMany({
+        where: { id: t.id, password: null },
+        data: { password: await bcrypt.hash(password, 10) },
       });
+      // count 0 = peserta keburu membuat password sendiri; jangan laporkan password yang salah.
+      if (count === 1) akun.push({ ...t, password });
     }
 
-    const akun = targets.map((t) => ({ ...t, password: PASSWORD_DEFAULT }));
     return NextResponse.json({ success: true, total: akun.length, data: akun });
   } catch (error) {
     console.error("POST /api/admin/pendaftaran/generate-akun error:", error);
