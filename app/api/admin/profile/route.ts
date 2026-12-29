@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/guard";
+import { unstable_update } from "@/lib/auth";
+import { sidikPassword } from "@/lib/sesi";
 import prisma from "@/lib/db";
 import bcrypt from "bcryptjs";
 
@@ -84,6 +86,8 @@ export async function PUT(req: NextRequest) {
     }
 
     await prisma.adminUser.update({ where: { id }, data });
+    // Perangkat lain otomatis keluar; perangkat ini tetap masuk.
+    if (data.password) await unstable_update({ sidik: sidikPassword(data.password) } as object);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("PUT /api/admin/profile error:", error);

@@ -4,7 +4,7 @@ import { notifyPesertaWaLunas } from "@/lib/wa-notif";
 import { diLatar, kirimPembatalanKeKatsm, kirimPembayaranKeKatsm } from "@/lib/katsm-webhook";
 
 /**
- * Satu jalur verifikasi bukti pembayaran, dipakai admin (manual) dan AI (otomatis).
+ * Satu jalur verifikasi bukti pembayaran oleh admin. AI hanya memberi catatan (lib/ai-screening.ts).
  * Mengatur status, akses member, dan notifikasi.
  * Mengembalikan null jika data pembayaran tidak ditemukan.
  */
@@ -12,7 +12,7 @@ export async function verifikasiPembayaran(p: {
   id: number;
   status: "dikonfirmasi" | "ditolak";
   catatan: string;
-  oleh: "admin" | "ai";
+  oleh: "admin";
 }) {
   const { id, status, catatan } = p;
 

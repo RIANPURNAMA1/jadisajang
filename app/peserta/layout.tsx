@@ -30,7 +30,7 @@ export default async function PesertaLayout({
   // Middleware hanya mengecek role. Peserta yang belum membayar boleh masuk ke
   // ruang member untuk melihat kartu aktivasi; kontennya tetap dikunci di page.
   const peserta = await requirePeserta();
-  if (!peserta) redirect("/login");
+  if (!peserta) redirect("/api/sesi-berakhir");
 
   // Tema default terang; pilihan peserta disimpan di cookie agar server
   // langsung merender kelas yang benar (tanpa kedip saat dimuat).

@@ -26,7 +26,11 @@ export default function LoginPage() {
         redirect: false,
       });
       if (!result?.ok || result.error) {
-        setError("Email atau password salah.");
+        setError(
+          result?.code === "terkunci"
+            ? "Terlalu banyak percobaan. Coba lagi 15 menit lagi."
+            : "Email atau password salah."
+        );
         return;
       }
 

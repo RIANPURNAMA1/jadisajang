@@ -3,6 +3,8 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import prisma from "@/lib/db";
 import { requirePeserta } from "@/lib/guard";
+import { unstable_update } from "@/lib/auth";
+import { sidikPassword } from "@/lib/sesi";
 import { passwordSchema } from "@/lib/validations";
 import { catatGagal, resetGagal, sisaKunciMenit } from "@/lib/batas-percobaan";
 
@@ -61,6 +63,8 @@ export async function PUT(req: Request) {
     }
 
     await prisma.pendaftaran.update({ where: { id: peserta.id }, data });
+    // Perangkat lain otomatis keluar; perangkat ini tetap masuk.
+    if (data.password) await unstable_update({ sidik: sidikPassword(data.password) } as object);
     return NextResponse.json({ success: true, passwordDiganti: !!data.password });
   } catch (e) {
     console.error("PUT /api/peserta/profil error:", e);

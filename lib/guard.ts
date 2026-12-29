@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { timingSafeEqual } from "node:crypto";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
+import { hapusCookieSesi } from "@/lib/sesi";
 import type { Role } from "@/lib/auth.config";
 
 type SessionUser = { id?: string; role?: Role };
@@ -9,6 +10,7 @@ type SessionUser = { id?: string; role?: Role };
 /** Sesi dengan role tertentu, atau null jika belum login / role tidak sesuai. */
 async function requireRole(role: Role) {
   const session = await auth();
+  if (!session) hapusCookieSesi();
   const user = session?.user as SessionUser | undefined;
   return user && user.role === role ? session : null;
 }

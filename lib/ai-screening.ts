@@ -8,13 +8,13 @@ import {
   getRekening,
   nominalBayar,
 } from "@/lib/pembayaran";
-import { verifikasiPembayaran } from "@/lib/pembayaran-verifikasi";
 
 /**
  * Screening otomatis bukti transfer memakai OpenAI GPT (vision).
  *
- * AI hanya membaca data dari gambar. Keputusan menyetujui ada di kode:
- * semua syarat di bawah harus cocok, kalau tidak bukti tetap menunggu admin.
+ * AI hanya membaca data dari gambar dan memberi catatan untuk admin. AI tidak pernah menyetujui
+ * pembayaran: gambar bisa diedit, jadi admin tetap memastikan uangnya masuk ke rekening.
+ * Bukti diberi catatan "cocok" bila:
  *  1. Gambar adalah bukti transfer, dengan keyakinan >= 0.9
  *  2. Nominal = harga aktivasi + kode unik peserta (mis. 9,911), persis
  *  3. Nomor tujuan = rekening tujuan yang diatur admin
@@ -117,7 +117,7 @@ export type ItemAntrianAi = {
   /** ms epoch: kapan masuk antrian (antri) atau mulai diperiksa (diperiksa). */
   sejak: number;
 };
-export type HasilAi = "disetujui" | "manual" | "gagal";
+export type HasilAi = "cocok" | "manual" | "gagal";
 export type RiwayatAi = {
   id: number;
   nama: string;
@@ -204,21 +204,11 @@ async function proses(pembayaranId: number): Promise<{ hasil: HasilAi; catatan: 
       return { hasil: "manual", catatan: teks };
     }
 
-    // Pastikan belum diproses admin selama AI bekerja.
-    const terbaru = await prisma.pembayaranKonsultasi.findUnique({
-      where: { id: row.id },
-      select: { status: true },
-    });
-    if (terbaru?.status !== "menunggu")
-      return { hasil: "manual", catatan: "Sudah diproses admin." };
-
-    await verifikasiPembayaran({ id: row.id, status: "dikonfirmasi", catatan: "", oleh: "ai" });
-    await prisma.pembayaranKonsultasi.updateMany({
-      where: { id: row.id, status: "dikonfirmasi" },
-      data: { catatanAdmin: "[AI] Dikonfirmasi otomatis: nominal dan rekening cocok." },
-    });
-    console.info(`[ai-screening] #${row.id} disetujui otomatis.`);
-    return { hasil: "disetujui", catatan: "Nominal dan rekening cocok." };
+    // Gambar bisa diedit, jadi AI tidak membuka akses. Admin memastikan uangnya masuk, lalu konfirmasi.
+    const teks = "nominal dan rekening cocok. Pastikan uangnya sudah masuk, lalu konfirmasi.";
+    await catatAi(row.id, teks);
+    console.info(`[ai-screening] #${row.id} cocok, menunggu konfirmasi admin.`);
+    return { hasil: "cocok", catatan: teks };
   } catch (e) {
     console.error("[ai-screening] gagal, bukti tetap menunggu admin:", e);
     return { hasil: "gagal", catatan: "AI gagal dipanggil, akan dicoba lagi." };
@@ -295,6 +285,8 @@ export async function periksaBuktiMenunggu(): Promise<void> {
         status: "menunggu",
         createdAt: { lte: new Date(Date.now() - 30_000) },
         id: { notIn: [...sudahDiperiksa] },
+        // Yang sudah diberi catatan AI tidak diperiksa ulang setelah server restart.
+        OR: [{ catatanAdmin: null }, { NOT: { catatanAdmin: { startsWith: "[AI]" } } }],
       },
       select: { id: true },
       orderBy: { id: "asc" },

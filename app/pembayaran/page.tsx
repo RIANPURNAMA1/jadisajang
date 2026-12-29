@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PembayaranPage() {
   const peserta = await requirePeserta();
-  if (!peserta) redirect("/login");
+  if (!peserta) redirect("/api/sesi-berakhir");
 
   const [p, terakhir, rekening, grupUmum, harga] = await Promise.all([
     prisma.pendaftaran.findUnique({

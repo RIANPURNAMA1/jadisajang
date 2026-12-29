@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import AdminShell from "@/components/AdminShell";
+import { requireAdmin } from "@/lib/guard";
 
 export const metadata: Metadata = {
   title: {
@@ -17,10 +19,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Middleware hanya membaca token; di sini dipastikan akunnya masih ada dan passwordnya belum diganti.
+  if (!(await requireAdmin())) redirect("/api/sesi-berakhir");
   return <AdminShell>{children}</AdminShell>;
 }

@@ -51,7 +51,7 @@ export const FITUR_DOKUMENTASI: FiturDoc[] = [
   // Pembayaran
   { id: "bayar-daftar", menu: "Pembayaran", fitur: "Daftar bukti pembayaran", penjelasan: "Menampilkan bukti transfer aktivasi dari peserta beserta nominal unik, batas waktu, dan status verifikasi.", diperbarui: "2026-11-25" },
   { id: "bayar-verifikasi", menu: "Pembayaran", fitur: "Verifikasi manual", penjelasan: "Admin menyetujui atau menolak bukti. Saat disetujui, akun peserta aktif dan WA/email konfirmasi terkirim otomatis.", diperbarui: "2026-12-04" },
-  { id: "bayar-ai", menu: "Pembayaran", fitur: "Screening bukti oleh AI", penjelasan: "Bukti transfer yang jelas dan sesuai nominal dapat disetujui otomatis oleh screening AI.", diperbarui: "2026-11-25" },
+  { id: "bayar-ai", menu: "Pembayaran", fitur: "Screening bukti oleh AI", penjelasan: "AI mencocokkan nominal dan rekening pada bukti transfer, lalu memberi catatan. Konfirmasi tetap dilakukan admin setelah uang masuk.", diperbarui: "2026-12-29" },
 
   // Kupon
   { id: "kupon-buat", menu: "Kupon", fitur: "Buat kupon", penjelasan: "Buat kode kupon (otomatis atau manual) dengan kuota dan tanggal berlaku. Peserta yang memakai kupon mendapat akses tanpa membayar.", diperbarui: "2026-12-03" },

@@ -34,13 +34,46 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Email harus unik: satu email hanya boleh mendaftar sekali.
     const email = result.data.email.trim().toLowerCase();
-    const sudahAda = await prisma.pendaftaran.findFirst({
-      where: { email },
-      select: { id: true },
-    });
-    if (sudahAda) {
+
+    // Simpan ke database via Prisma (password disimpan sebagai hash).
+    const { password, katsmRef: refBody, katsmVid: vidBody, katsmSource, visaBerlakuSampai, pasporBerlakuSampai, ...data } = result.data;
+    // Cadangan: bila form tidak mengirim kode ref, pakai cookie dari link affiliate (lihat middleware).
+    const refCookie = bersihkanRef(req.cookies.get(KATSM_REF_COOKIE)?.value);
+    const katsmRef = refBody ?? refCookie ?? undefined;
+    const katsmVid = refBody ? vidBody : refCookie ? (bersihkanVid(req.cookies.get(KATSM_VID_COOKIE)?.value) ?? undefined) : undefined;
+    const daftarPada = new Date();
+    const hash = await bcrypt.hash(password, 10);
+    // Email dan kode unik dicek lalu disimpan bergiliran: baris kunci ini menahan pendaftaran lain
+    // sampai transaksi selesai, jadi kiriman serentak tidak menghasilkan data ganda.
+    const pendaftaran = await prisma.$transaction(
+      async (tx) => {
+        await tx.$executeRaw`
+          INSERT INTO pengaturan (\`key\`, \`value\`, updated_at) VALUES ('kunci_pendaftaran', '', NOW(3))
+          ON DUPLICATE KEY UPDATE updated_at = NOW(3)`;
+        const sudahAda = await tx.pendaftaran.findFirst({ where: { email }, select: { id: true } });
+        if (sudahAda) return null;
+        const kodeBayar = await generateKodeBayar(tx);
+        return tx.pendaftaran.create({
+          data: {
+            ...data,
+            visaBerlakuSampai: visaBerlakuSampai ? new Date(`${visaBerlakuSampai}T00:00:00Z`) : null,
+            pasporBerlakuSampai: pasporBerlakuSampai ? new Date(`${pasporBerlakuSampai}T00:00:00Z`) : null,
+            email,
+            katsmRef: katsmRef ? katsmRef.toUpperCase() : null,
+            katsmVid: katsmVid ?? null,
+            katsmSource: katsmSource ?? null,
+            password: hash,
+            tujuan: serializeTujuan(result.data.tujuan),
+            // Kode unik nominal (mis. 11 → 9,911 won) & batas bayar 24 jam sejak daftar.
+            kodeBayar,
+            batasBayarAt: batasBayarDari(daftarPada),
+          },
+        });
+      },
+      { maxWait: 10_000, timeout: 10_000 }
+    );
+    if (!pendaftaran) {
       return NextResponse.json(
         {
           success: false,
@@ -51,31 +84,6 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
-
-    // Simpan ke database via Prisma (password disimpan sebagai hash).
-    const { password, katsmRef: refBody, katsmVid: vidBody, katsmSource, visaBerlakuSampai, pasporBerlakuSampai, ...data } = result.data;
-    // Cadangan: bila form tidak mengirim kode ref, pakai cookie dari link affiliate (lihat middleware).
-    const refCookie = bersihkanRef(req.cookies.get(KATSM_REF_COOKIE)?.value);
-    const katsmRef = refBody ?? refCookie ?? undefined;
-    const katsmVid = refBody ? vidBody : refCookie ? (bersihkanVid(req.cookies.get(KATSM_VID_COOKIE)?.value) ?? undefined) : undefined;
-    const daftarPada = new Date();
-    const kodeBayar = await generateKodeBayar();
-    const pendaftaran = await prisma.pendaftaran.create({
-      data: {
-        ...data,
-        visaBerlakuSampai: visaBerlakuSampai ? new Date(`${visaBerlakuSampai}T00:00:00Z`) : null,
-        pasporBerlakuSampai: pasporBerlakuSampai ? new Date(`${pasporBerlakuSampai}T00:00:00Z`) : null,
-        email,
-        katsmRef: katsmRef ? katsmRef.toUpperCase() : null,
-        katsmVid: katsmVid ?? null,
-        katsmSource: katsmSource ?? null,
-        password: await bcrypt.hash(password, 10),
-        tujuan: serializeTujuan(result.data.tujuan),
-        // Kode unik nominal (mis. 11 → 9,911 won) & batas bayar 24 jam sejak daftar.
-        kodeBayar,
-        batasBayarAt: batasBayarDari(daftarPada),
-      },
-    });
 
     // Notifikasi WhatsApp ke admin (di latar belakang; tidak menunda/menggagalkan respons).
     void notifyPendaftaranBaru({

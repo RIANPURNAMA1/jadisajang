@@ -58,7 +58,7 @@ type AntrianAi = {
     id: number;
     nama: string;
     jumlah: number;
-    hasil: "disetujui" | "manual" | "gagal";
+    hasil: "cocok" | "manual" | "gagal";
     catatan: string;
     selesai: number;
   }[];
@@ -641,9 +641,9 @@ export default function AdminPembayaran() {
                   <Bot className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Antrian verifikasi AI</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Antrian pemeriksaan AI</h3>
                   <p className="text-[11px] text-slate-500">
-                    Diperbarui otomatis tiap 3 detik. AI memeriksa satu bukti per giliran.
+                    Diperbarui otomatis tiap 3 detik. AI hanya memberi catatan; konfirmasi tetap oleh admin.
                   </p>
                 </div>
               </div>
@@ -695,7 +695,7 @@ export default function AdminPembayaran() {
                         </div>
                         {a.state === "diperiksa" ? (
                           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-sky-600 px-2.5 py-1 text-[11px] font-semibold text-white">
-                            <Loader2 className="h-3 w-3 animate-spin" /> Sedang diverifikasi AI
+                            <Loader2 className="h-3 w-3 animate-spin" /> Sedang diperiksa AI
                           </span>
                         ) : (
                           <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
@@ -734,15 +734,15 @@ export default function AdminPembayaran() {
                         </div>
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                            r.hasil === "disetujui"
+                            r.hasil === "cocok"
                               ? "bg-emerald-50 text-emerald-700"
                               : r.hasil === "manual"
                                 ? "bg-amber-50 text-amber-700"
                                 : "bg-red-50 text-red-700"
                           }`}
                         >
-                          {r.hasil === "disetujui"
-                            ? "Dikonfirmasi AI"
+                          {r.hasil === "cocok"
+                            ? "Cocok, cek uang masuk"
                             : r.hasil === "manual"
                               ? "Perlu cek manual"
                               : "AI gagal"}

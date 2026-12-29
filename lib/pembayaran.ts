@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import type { Prisma } from "@prisma/client";
 import prisma from "@/lib/db";
 import {
   BATAS_BAYAR_JAM,
@@ -21,8 +22,8 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
  * kode yang tidak sedang dipegang peserta lain yang belum aktif. Bila semua 99 kode terpakai,
  * kode acak tetap dipakai (bukti tetap terikat ke peserta yang mengunggahnya).
  */
-export async function generateKodeBayar(): Promise<string> {
-  const dipakaiRows = await prisma.pendaftaran.findMany({
+export async function generateKodeBayar(db: Prisma.TransactionClient = prisma): Promise<string> {
+  const dipakaiRows = await db.pendaftaran.findMany({
     where: {
       kodeBayar: { not: null },
       aksesAktifAt: null,

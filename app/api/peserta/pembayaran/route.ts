@@ -1,26 +1,19 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { requirePesertaAktif } from "@/lib/guard";
 import {
-  BUKTI_EXTENSIONS,
-  MAX_BUKTI_SIZE,
   METODE_BAYAR,
-  buktiUrl,
   channelOptions,
   getHarga,
   nominalBayar,
   pastikanKodeBayar,
   type MetodeBayar,
 } from "@/lib/pembayaran";
+import { simpanPembayaran } from "@/lib/bukti-upload";
 import { screeningBuktiAi } from "@/lib/ai-screening";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-const UPLOAD_DIR = path.join(process.cwd(), "storage", "bukti-bayar");
 
 const fail = (error: string, status = 400) =>
   NextResponse.json({ success: false, error }, { status });
@@ -80,7 +73,6 @@ export async function GET() {
 
 /** Kirim bukti pembayaran (multipart/form-data). */
 export async function POST(req: NextRequest) {
-  let filePath = "";
   try {
     const peserta = await requirePesertaAktif();
     if (!peserta) return fail("Akses peserta belum aktif.", 403);
@@ -134,34 +126,20 @@ export async function POST(req: NextRequest) {
     if (!file || typeof file === "string" || !("arrayBuffer" in file))
       return fail("Unggah bukti pembayaran terlebih dahulu.");
 
-    const blob = file as Blob & { name?: string };
-    const name = blob.name ?? "bukti";
-    const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-    if (!BUKTI_EXTENSIONS.includes(ext as (typeof BUKTI_EXTENSIONS)[number]))
-      return fail("Format bukti harus JPG, PNG, atau WebP.");
-    if (blob.size > MAX_BUKTI_SIZE) return fail("Ukuran bukti maksimal 5 MB.");
-
-    await mkdir(UPLOAD_DIR, { recursive: true });
-    const fileName = `${randomUUID()}.${ext}`;
-    filePath = path.join(UPLOAD_DIR, fileName);
-    await writeFile(filePath, Buffer.from(await blob.arrayBuffer()));
-
     const kodeBayar = await pastikanKodeBayar(peserta.id);
-    const pembayaran = await prisma.pembayaranKonsultasi.create({
-      data: {
-        pendaftaranId: peserta.id,
-        nama: p.nama,
-        whatsapp: p.whatsapp,
-        email: p.email,
-        metode,
-        namaChannel,
-        namaPengirim,
-        buktiBayar: buktiUrl(fileName),
-        jumlah: nominalBayar(kodeBayar, await getHarga()),
-        kodeBayar,
-        status: "menunggu",
-      },
+    const hasil = await simpanPembayaran(file as Blob, {
+      pendaftaranId: peserta.id,
+      nama: p.nama,
+      whatsapp: p.whatsapp,
+      email: p.email,
+      metode,
+      namaChannel,
+      namaPengirim,
+      jumlah: nominalBayar(kodeBayar, await getHarga()),
+      kodeBayar,
     });
+    if ("error" in hasil) return fail(hasil.error!, hasil.status);
+    const { pembayaran } = hasil;
 
     void screeningBuktiAi(pembayaran.id);
 
@@ -171,7 +149,6 @@ export async function POST(req: NextRequest) {
       data: { id: pembayaran.id, status: pembayaran.status },
     });
   } catch (e) {
-    if (filePath) await unlink(filePath).catch(() => {});
     console.error("POST /api/peserta/pembayaran error:", e);
     return fail("Gagal mengirim bukti pembayaran. Coba lagi.", 500);
   }

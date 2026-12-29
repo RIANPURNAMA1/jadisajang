@@ -1,4 +1,5 @@
-import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { requirePeserta } from "@/lib/guard";
 import prisma from "@/lib/db";
 import { getGrupUmum } from "@/lib/grup";
 import { DEFAULT_ARAHAN, getKontenPeserta } from "@/lib/jadwal";
@@ -11,9 +12,10 @@ import ThemeToggle from "./ThemeToggle";
 export const dynamic = "force-dynamic";
 
 export default async function PesertaPage() {
-  // Gerbang akses dijaga layout /peserta. Sesi dipakai untuk menyapa peserta.
-  const session = await auth();
-  const id = parseInt((session?.user as { id?: string } | undefined)?.id ?? "", 10);
+  // Halaman dirender bersamaan dengan layout, jadi sesi yang sudah mati harus dicek di sini juga.
+  const peserta = await requirePeserta();
+  if (!peserta) redirect("/api/sesi-berakhir");
+  const { id } = peserta;
   const [konten, p, jadwalAktif, waitinglist, pembayaranTerakhir, rekening, harga] =
     await Promise.all([
       getKontenPeserta(),
@@ -54,7 +56,7 @@ export default async function PesertaPage() {
       getRekening(),
       getHarga(),
     ]);
-  const nama = p?.nama || session?.user?.name || "Peserta";
+  const nama = p?.nama || "Peserta";
   // Data lama mungkin punya konsultasiAt dari checkout Rp29.900: tanpa posisi,
   // peserta tetap harus mengisi konfirmasi posisi terlebih dahulu.
   const konsultasiSelesai = !!p?.konsultasiAt && !!p?.posisiKonsultasi;
