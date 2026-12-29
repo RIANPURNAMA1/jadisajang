@@ -18,14 +18,14 @@ const textareaCls =
 const CONTOH: Record<JenisTemplate, NilaiTemplate> = {
   pendaftaran: {
     nama: "Budi Santoso",
-    harga: "Rp99.000",
-    nominal: "Rp99.037",
+    harga: "9,900 won",
+    nominal: "9,937 won",
     kode: "37",
     batas: "05 Des 2026, 09.38 WIB",
     link: "https://domain-anda/pembayaran",
   },
   lunas: { nama: "Budi Santoso", link: "https://domain-anda/login" },
-  habis: { nama: "Budi Santoso", nominal: "Rp99.037" },
+  habis: { nama: "Budi Santoso", nominal: "9,937 won" },
 };
 
 /** Editor satu template pesan WhatsApp: variabel yang bisa diklik + pratinjau langsung. */

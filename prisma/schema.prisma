@@ -38,7 +38,7 @@ model Pendaftaran {
   // "" (belum ikut) | webinar | seminar | keduanya — diatur admin
   eventStatus String  @default("") @map("event_status") @db.VarChar(30)
   joinAt      DateTime? @map("join_at")
-  // Kode unik nominal 1–99, disimpan 2 digit (mis. "07" → transfer Rp99.007). Dibuat saat daftar.
+  // Kode unik nominal 1–99, disimpan 2 digit (mis. "07" → transfer 9,907 won). Dibuat saat daftar.
   // Tidak unik di database: dijaga unik di antara peserta yang belum aktif lewat kode aplikasi.
   kodeBayar   String?   @map("kode_bayar") @db.VarChar(20)
   // Batas bayar 24 jam sejak daftar. null = data lama (tanpa batas waktu).
@@ -203,7 +203,7 @@ model JadwalSesi {
   @@map("jadwal_sesi")
 }
 
-// Pembayaran aktivasi akun (Rp99.000) — satu-satunya pembayaran, dilakukan sebelum
+// Pembayaran aktivasi akun (9,900 won; sebelum 29 Des 2026: Rp99.000) — satu-satunya pembayaran, dilakukan sebelum
 // peserta bisa masuk member area. Layer checkout konsultasi lanjutan sudah dihapus.
 model PembayaranKonsultasi {
   id            Int         @id @default(autoincrement())
@@ -218,7 +218,7 @@ model PembayaranKonsultasi {
   namaChannel   String      @map("nama_channel") @db.VarChar(100)
   namaPengirim  String      @map("nama_pengirim") @db.VarChar(255)
   buktiBayar    String      @map("bukti_bayar") @db.VarChar(500)
-  jumlah        Int         @default(99000)
+  jumlah        Int         @default(9900)
   // Kode unik nominal (salinan dari pendaftaran); jumlah = harga + kode ini.
   kodeBayar     String?     @map("kode_bayar") @db.VarChar(20)
   // menunggu | dikonfirmasi | ditolak

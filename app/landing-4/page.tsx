@@ -39,7 +39,7 @@ import {
   usahaPerBidang,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
-import { formatRupiah } from "@/lib/pembayaran-konstanta";
+import { formatWon } from "@/lib/pembayaran-konstanta";
 import { FAQ_ITEMS, SITE_NAME } from "@/lib/site";
 
 // Harga diatur admin, jadi halaman disegarkan berkala.
@@ -106,7 +106,7 @@ const ikonDampingan: [LucideIcon, string][] = [
 const usaha = usahaPerBidang.flatMap(([bidang, daftar]) => daftar.map(([nama, ket]) => ({ bidang, nama, ket })));
 
 export default async function Home() {
-  const harga = await getHarga().then(formatRupiah).catch(() => null);
+  const harga = await getHarga().then(formatWon).catch(() => null);
 
   return (
     <div className={`${switzer.className} surat-4 bg-[#e6edf7] text-[#26324a]`}>
@@ -551,7 +551,7 @@ export default async function Home() {
                   <p className="text-lg font-semibold text-[#00275a]">Biaya aktivasi</p>
                   <p className="mt-1 text-2xl font-bold leading-9 text-[#004ca9]">{harga}</p>
                   <p className="mt-3 text-sm leading-6 text-[#3b475a]">
-                    Saat transfer, nominalnya ditambah kode unik maksimal Rp99.
+                    Saat transfer, nominalnya ditambah kode unik maksimal 99 won.
                   </p>
                 </div>
               )}

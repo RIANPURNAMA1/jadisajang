@@ -74,7 +74,7 @@ export const FITUR_DOKUMENTASI: FiturDoc[] = [
   { id: "track-tonton", menu: "Tracking Video", fitur: "Pelacakan tontonan", penjelasan: "Melihat peserta mana yang sudah menonton video dan sampai seberapa jauh.", diperbarui: "2026-11-20" },
 
   // Pengaturan
-  { id: "set-harga", menu: "Pengaturan", fitur: "Harga aktivasi", penjelasan: "Atur biaya aktivasi akun. Perubahan langsung dipakai di form pembayaran, pesan WA, dan email.", diperbarui: "2026-12-02", riwayat: [{ tanggal: "2026-12-02", catatan: "Harga aktivasi dibuat dinamis dan diatur admin." }] },
+  { id: "set-harga", menu: "Pengaturan", fitur: "Harga aktivasi", penjelasan: "Atur biaya aktivasi akun dalam won Korea dan rekening bank Korea tujuan transfer. Perubahan langsung dipakai di landing, form pembayaran, pesan WA, dan email.", diperbarui: "2026-12-29", riwayat: [{ tanggal: "2026-12-29", catatan: "Pembayaran pindah dari rupiah ke won, bank pengirim diganti bank Korea." }, { tanggal: "2026-12-02", catatan: "Harga aktivasi dibuat dinamis dan diatur admin." }] },
   { id: "set-konten", menu: "Pengaturan", fitur: "Pengaturan konten", penjelasan: "Atur teks/tautan yang tampil di halaman peserta dan pembayaran.", diperbarui: "2026-12-04" },
 
   // Notifikasi WA

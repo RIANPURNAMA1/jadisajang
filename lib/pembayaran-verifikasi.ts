@@ -61,6 +61,7 @@ export async function verifikasiPembayaran(p: {
       namaChannel: pembayaran.namaChannel,
       namaPengirim: pembayaran.namaPengirim,
       jumlah: pembayaran.jumlah,
+      dikirim: pembayaran.createdAt,
     });
     void notifyPesertaWaLunas({ nama: pembayaran.nama, whatsapp: pembayaran.whatsapp });
   }

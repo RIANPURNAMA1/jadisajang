@@ -10,7 +10,7 @@ import {
   Loader2,
   Save,
 } from "lucide-react";
-import type { Rekening } from "@/lib/pembayaran-konstanta";
+import { formatWon, type Rekening } from "@/lib/pembayaran-konstanta";
 
 type Settings = {
   umum: string;
@@ -262,20 +262,20 @@ export default function PengaturanGrup() {
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Harga aktivasi</h3>
                 <p className="text-[11px] text-slate-500">
-                  Nominal transfer = harga + kode unik 2 digit.
+                  Dalam won. Nominal transfer = harga + kode unik 1–99 won.
                 </p>
               </div>
             </div>
             <div className="p-4">
               <label className={labelCls} htmlFor="harga">
-                Harga (Rp)
+                Harga (won Korea)
               </label>
               <input
                 id="harga"
                 inputMode="numeric"
                 className={`${inputCls} sm:max-w-xs`}
-                value={form.harga ? Number(form.harga.replace(/\D/g, "")).toLocaleString("id-ID") : ""}
-                placeholder="99.000"
+                value={form.harga ? Number(form.harga.replace(/\D/g, "")).toLocaleString("en-US") : ""}
+                placeholder="9,900"
                 onChange={(e) => setForm((prev) => ({ ...prev, harga: e.target.value.replace(/\D/g, "") }))}
               />
               <p className={hintCls}>
@@ -291,7 +291,7 @@ export default function PengaturanGrup() {
                 <CreditCard className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-sm font-bold text-slate-900">Rekening bank</h3>
+                <h3 className="text-sm font-bold text-slate-900">Rekening bank Korea</h3>
                 <p className="text-[11px] text-slate-500">
                   Tampil di halaman checkout sebelum peserta mengunggah bukti.
                 </p>
@@ -306,7 +306,7 @@ export default function PengaturanGrup() {
                   id="bank-nama"
                   className={inputCls}
                   value={form.rekening.bankNama}
-                  placeholder="BCA"
+                  placeholder="Jeonbuk Bank (전북은행)"
                   onChange={(e) => setRek("bankNama", e.target.value)}
                 />
               </div>
@@ -319,7 +319,7 @@ export default function PengaturanGrup() {
                   inputMode="numeric"
                   className={inputCls}
                   value={form.rekening.bankNo}
-                  placeholder="1234567890"
+                  placeholder="0000-00-0000000"
                   onChange={(e) => setRek("bankNo", e.target.value)}
                 />
               </div>
@@ -335,6 +335,27 @@ export default function PengaturanGrup() {
                   onChange={(e) => setRek("bankAtasNama", e.target.value)}
                 />
               </div>
+            </div>
+            <div className="border-t border-slate-100 p-4">
+              {form.rekening.bankNama.trim() && form.rekening.bankNo.trim() && form.rekening.bankAtasNama.trim() ? (
+                <div className="rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                  <p className="text-[11px] font-semibold text-slate-500">Yang dilihat peserta</p>
+                  <p className="mt-1 font-bold text-slate-900">
+                    {form.rekening.bankNama} · {form.rekening.bankNo}
+                  </p>
+                  <p>a.n. {form.rekening.bankAtasNama}</p>
+                  {form.harga && (
+                    <p className="mt-1">
+                      Contoh nominal: <b className="text-[#004ca9]">{formatWon(Number(form.harga) + 37)}</b> (kode unik 37)
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2.5 text-xs font-medium leading-5 text-amber-800 ring-1 ring-amber-200">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  Rekening belum lengkap. Peserta belum tahu harus transfer ke mana sampai ketiga kolom ini diisi dan disimpan.
+                </p>
+              )}
             </div>
           </section>
         </div>

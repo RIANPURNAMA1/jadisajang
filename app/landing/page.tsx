@@ -23,7 +23,7 @@ import {
   usahaPerBidang,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
-import { formatRupiah } from "@/lib/pembayaran-konstanta";
+import { formatWon } from "@/lib/pembayaran-konstanta";
 import { FAQ_ITEMS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Harga diatur admin, jadi halaman disegarkan berkala.
@@ -109,7 +109,7 @@ function Kartu({ label, judul, children }: { label: string; judul: string; child
 }
 
 export default async function Home() {
-  const harga = await getHarga().then(formatRupiah).catch(() => null);
+  const harga = await getHarga().then(formatWon).catch(() => null);
 
   return (
     <div className="beranda bg-[#f5f7fb] text-[#333]">
@@ -495,7 +495,7 @@ export default async function Home() {
                   <p className="text-lg font-semibold">Biaya aktivasi</p>
                   <p className="text-2xl font-bold leading-9 text-[#004ca9]">{harga}</p>
                   <p className="mt-3 text-sm leading-6 text-slate-600">
-                    Saat transfer, nominalnya ditambah kode unik maksimal Rp99.
+                    Saat transfer, nominalnya ditambah kode unik maksimal 99 won.
                   </p>
                 </div>
               )}

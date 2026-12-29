@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     filePath = path.join(UPLOAD_DIR, fileName);
     await writeFile(filePath, Buffer.from(await blob.arrayBuffer()));
 
-    // Nominal transfer = harga + kode unik peserta (mis. 99.011).
+    // Nominal transfer = harga + kode unik peserta (mis. 9,911).
     const kodeBayar = await pastikanKodeBayar(peserta.id);
     const jumlah = nominalBayar(kodeBayar, await getHarga());
     const pembayaran = await prisma.pembayaranKonsultasi.create({

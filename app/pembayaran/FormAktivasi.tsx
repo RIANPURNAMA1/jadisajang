@@ -17,7 +17,7 @@ import BatasBayarInfo, { useBatasBayar } from "./BatasBayar";
 import {
   BANK_LIST,
   EWALLET_LIST,
-  formatRupiah,
+  formatWon,
   nominalBayar,
   STATUS_BAYAR,
 } from "@/lib/pembayaran-konstanta";
@@ -138,7 +138,7 @@ export default function FormAktivasi({
           </h1>
           <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
             Untuk masuk ke ruang member, transfer biaya layanan{" "}
-            <b className="text-slate-900 dark:text-slate-50">{formatRupiah(nominalBayar(kodeBayar, harga))}</b> lalu unggah
+            <b className="text-slate-900 dark:text-slate-50">{formatWon(nominalBayar(kodeBayar, harga))}</b> lalu unggah
             bukti transfernya. Akun Anda aktif setelah admin memverifikasi pembayaran.
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function FormAktivasi({
                 <div className="flex justify-between gap-4 border-t border-slate-200 dark:border-zinc-700 pt-2">
                   <dt className="text-slate-500 dark:text-slate-400">Jumlah</dt>
                   <dd className="font-bold text-[#004ca9] dark:text-sky-400">
-                    {formatRupiah(nominalBayar(kodeBayar, harga))}
+                    {formatWon(nominalBayar(kodeBayar, harga))}
                   </dd>
                 </div>
               </dl>
@@ -261,7 +261,7 @@ export default function FormAktivasi({
             <form onSubmit={kirimBukti} className="mt-4 space-y-4">
               <div>
                 <label htmlFor="namaChannel" className="block text-xs font-medium text-slate-700 dark:text-slate-200">
-                  Bank / e-wallet pengirim
+                  Bank / aplikasi pengirim
                 </label>
                 <select
                   id="namaChannel"
@@ -276,7 +276,7 @@ export default function FormAktivasi({
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="E-wallet">
+                  <optgroup label="Aplikasi pembayaran">
                     {EWALLET_LIST.map((e) => (
                       <option key={e} value={e}>
                         {e}

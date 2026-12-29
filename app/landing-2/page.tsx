@@ -26,7 +26,7 @@ import {
   usahaPerBidang,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
-import { formatRupiah } from "@/lib/pembayaran-konstanta";
+import { formatWon } from "@/lib/pembayaran-konstanta";
 import { FAQ_ITEMS, SITE_NAME } from "@/lib/site";
 
 // Harga diatur admin, jadi halaman disegarkan berkala.
@@ -89,7 +89,7 @@ function DuaKolom({ kiri, children }: { kiri: ReactNode; children: ReactNode }) 
 const usaha = usahaPerBidang.flatMap(([bidang, daftar]) => daftar.map(([nama, ket]) => ({ bidang, nama, ket })));
 
 export default async function LandingDua() {
-  const harga = await getHarga().then(formatRupiah).catch(() => null);
+  const harga = await getHarga().then(formatWon).catch(() => null);
 
   return (
     <div className={`${switzer.className} bg-[#f4f2ee] text-[#00275a]`}>
@@ -585,7 +585,7 @@ export default async function LandingDua() {
                   <>
                     <p className="text-lg font-medium">Biaya aktivasi</p>
                     <p className="mt-1 text-5xl font-semibold tracking-[-0.035em] text-[#ffd633]">{harga}</p>
-                    <p className="mt-3 leading-relaxed text-white/85">Saat transfer, nominalnya ditambah kode unik maksimal Rp99.</p>
+                    <p className="mt-3 leading-relaxed text-white/85">Saat transfer, nominalnya ditambah kode unik maksimal 99 won.</p>
                   </>
                 )}
                 <ul className="mb-8 mt-7 space-y-3 border-t border-white/25 pt-7 text-lg">

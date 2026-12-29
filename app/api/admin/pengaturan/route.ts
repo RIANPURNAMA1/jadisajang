@@ -4,6 +4,7 @@ import prisma from "@/lib/db";
 import { KEY_GRUP_KONSULTASI, KEY_GRUP_UMUM, getGrupLinks } from "@/lib/grup";
 import {
   HARGA_MAKS,
+  formatWon,
   HARGA_MIN,
   KEY_HARGA,
   KEY_REKENING,
@@ -75,7 +76,7 @@ export async function PUT(req: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: `Harga aktivasi harus bilangan bulat antara Rp${HARGA_MIN.toLocaleString("id-ID")} dan Rp${HARGA_MAKS.toLocaleString("id-ID")}.`,
+            error: `Harga aktivasi harus bilangan bulat antara ${formatWon(HARGA_MIN)} dan ${formatWon(HARGA_MAKS)}.`,
           },
           { status: 400 }
         );

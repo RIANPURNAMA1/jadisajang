@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import {
   STATUS_BAYAR,
-  formatRupiah,
+  formatNominal,
+  formatWon,
   type StatusBayar,
 } from "@/lib/pembayaran-konstanta";
 
@@ -115,7 +116,7 @@ const COLUMNS: {
   { key: "nama", label: "Nama", width: 170, get: (r) => r.nama ?? "" },
   { key: "whatsapp", label: "WhatsApp", width: 140, get: (r) => r.whatsapp ?? "" },
   { key: "email", label: "Email", width: 210, get: (r) => r.email ?? "" },
-  { key: "jumlah", label: "Jumlah", width: 120, get: (r) => formatRupiah(r.jumlah) },
+  { key: "jumlah", label: "Jumlah", width: 120, get: (r) => formatNominal(r.jumlah, r.createdAt) },
   { key: "channel", label: "Metode", width: 140, get: (r) => `Transfer · ${r.namaChannel}` },
   { key: "pengirim", label: "Nama Pengirim", width: 150, get: (r) => r.namaPengirim ?? "" },
   { key: "dikirim", label: "Waktu Kirim", width: 150, get: (r) => tanggal(r.createdAt) },
@@ -686,7 +687,7 @@ export default function AdminPembayaran() {
                             {a.nama}
                           </p>
                           <p className="text-xs text-slate-500">
-                            {formatRupiah(a.jumlah)} ·{" "}
+                            {formatWon(a.jumlah)} ·{" "}
                             {a.state === "diperiksa"
                               ? `diperiksa ${durasi(Date.now() - a.sejak)}`
                               : `antrian ke-${i + 1}, menunggu ${durasi(Date.now() - a.sejak)}`}
@@ -727,7 +728,7 @@ export default function AdminPembayaran() {
                             {r.nama}
                           </p>
                           <p className="text-xs text-slate-500">
-                            {formatRupiah(r.jumlah)} · {durasi(Date.now() - r.selesai)} lalu
+                            {formatWon(r.jumlah)} · {durasi(Date.now() - r.selesai)} lalu
                           </p>
                           <p className="mt-0.5 text-xs text-slate-600">{r.catatan}</p>
                         </div>
@@ -774,7 +775,7 @@ export default function AdminPembayaran() {
                       : "Tolak pembayaran"}
                 </h3>
                 <p className="text-[11px] text-slate-500">
-                  {dialog.item.nama} · {formatRupiah(dialog.item.jumlah)}
+                  {dialog.item.nama} · {formatNominal(dialog.item.jumlah, dialog.item.createdAt)}
                 </p>
               </div>
               <button

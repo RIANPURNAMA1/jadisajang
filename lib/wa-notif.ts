@@ -1,7 +1,7 @@
 import prisma from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import { getWaSnapshot, normalizeNumber, sendWaText } from "@/lib/whatsapp";
-import { formatRupiah, getHarga, nominalBayar } from "@/lib/pembayaran";
+import { formatWon, getHarga, nominalBayar } from "@/lib/pembayaran";
 import {
   MAKS_TEMPLATE_PESERTA,
   isiTemplate,
@@ -215,7 +215,7 @@ export async function notifyPembayaranMasuk(p: {
       `WhatsApp: ${p.whatsapp}${waNumber ? ` (https://wa.me/${waNumber})` : ""}`,
       `Bank: ${p.namaChannel}`,
       `Nama pengirim: ${p.namaPengirim}`,
-      `Jumlah: Rp${new Intl.NumberFormat("id-ID").format(p.jumlah)}`,
+      `Jumlah: ${formatWon(p.jumlah)}`,
       ...(p.buktiBayar ? [`Lihat bukti: ${SITE_URL}${p.buktiBayar}`] : []),
       `Verifikasi: ${SITE_URL}/admin/pembayaran`,
     ];
@@ -324,8 +324,8 @@ export async function notifyPesertaWa(p: {
   const base = SITE_URL.replace(/\/+$/, "");
   const pesan = isiTemplate(notif?.pesanPeserta || templateBawaan(), {
     nama: p.nama,
-    harga: formatRupiah(harga),
-    nominal: formatRupiah(nominalBayar(p.kodeBayar, harga)),
+    harga: formatWon(harga),
+    nominal: formatWon(nominalBayar(p.kodeBayar, harga)),
     kode: p.kodeBayar ?? "",
     batas: p.batasBayarAt ? waktuJakarta(p.batasBayarAt) : undefined,
     link: `${base}/pembayaran`,
@@ -353,7 +353,7 @@ export async function notifyPesertaWaBatasHabis(p: {
   const notif = await getNotifSettings().catch(() => null);
   const pesan = isiTemplate(notif?.pesanHabis || templateHabisBawaan(), {
     nama: p.nama,
-    nominal: p.nominal ? formatRupiah(p.nominal) : undefined,
+    nominal: p.nominal ? formatWon(p.nominal) : undefined,
   });
   await kirimWaPeserta(p.whatsapp, [pesan], "pengingat batas bayar");
 }

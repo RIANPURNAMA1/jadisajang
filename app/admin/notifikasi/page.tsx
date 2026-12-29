@@ -552,9 +552,9 @@ _17 Nov 2026, 11.20 WIB_
 
 Nama: Rian Purnama
 WhatsApp: +6281234567890 (https://wa.me/6281234567890)
-Bank: BCA
+Bank: Shinhan (신한은행)
 Nama pengirim: RIAN PURNAMA
-Jumlah: Rp99.000
+Jumlah: 9,937 won
 
 Lihat bukti: https://domain-anda/api/bukti-bayar/xxx.jpg
 Verifikasi: https://domain-anda/admin/pembayaran`}</pre>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Clock, Loader2, RotateCcw } from "lucide-react";
-import { formatRupiah, nominalBayar } from "@/lib/pembayaran-konstanta";
+import { formatWon, nominalBayar } from "@/lib/pembayaran-konstanta";
 
 /** Selisih jam server − jam perangkat (ms), diisi dari respons API aktivasi ulang. */
 let selisihServer = 0;
@@ -36,7 +36,7 @@ function formatSisa(ms: number) {
   return `${p(jam)}:${p(menit)}:${p(detik)}`;
 }
 
-/** Nominal transfer dengan kode unik (mis. Rp99.011) + sisa waktu (atau pesan habis). */
+/** Nominal transfer dengan kode unik (mis. 9,911 won) + sisa waktu (atau pesan habis). */
 export default function BatasBayarInfo({
   kodeBayar,
   harga,
@@ -60,7 +60,7 @@ export default function BatasBayarInfo({
             Nominal transfer (sudah termasuk kode unik)
           </p>
           <p className="mt-1 font-mono text-lg font-bold tracking-wide text-[#004ca9] dark:text-sky-400">
-            {formatRupiah(nominalBayar(kodeBayar, harga))}
+            {formatWon(nominalBayar(kodeBayar, harga))}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Transfer persis sesuai nominal ini. Kode unik: {kodeBayar}

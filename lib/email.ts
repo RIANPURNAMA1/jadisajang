@@ -2,7 +2,7 @@ import crypto from "crypto";
 import nodemailer from "nodemailer";
 import prisma from "@/lib/db";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { formatRupiah, HARGA_KONSULTASI } from "@/lib/pembayaran";
+import { formatNominal, formatWon, HARGA_KONSULTASI } from "@/lib/pembayaran";
 
 /**
  * Notifikasi email ke peserta yang baru mendaftar.
@@ -175,14 +175,14 @@ const pesertaUrl = () => `${SITE_URL.replace(/\/+$/, "")}/peserta`;
 /** Email kedua: bukti pembayaran konsultasi online sudah diverifikasi admin. */
 function buildPaymentMail(
   s: EmailSettings,
-  p: { nama: string; metode: string; namaChannel: string; namaPengirim: string; jumlah?: number }
+  p: { nama: string; metode: string; namaChannel: string; namaPengirim: string; jumlah?: number; dikirim?: Date }
 ) {
   const url = pesertaUrl();
   const message = fill(s.paymentMessage, p.nama);
   const metodeLabel = "Transfer bank";
   const rincian = [
     ["Layanan", "Konsultasi Online"],
-    ["Jumlah", formatRupiah(p.jumlah ?? HARGA_KONSULTASI)],
+    ["Jumlah", formatNominal(p.jumlah ?? HARGA_KONSULTASI, p.dikirim ?? new Date())],
     ["Metode", `${metodeLabel} — ${p.namaChannel || "-"}`],
     ["Nama pengirim", p.namaPengirim || "-"],
     ["Status", "Lunas / Dikonfirmasi"],
@@ -331,6 +331,8 @@ export async function notifyPembayaranDikonfirmasi(p: {
   namaChannel: string;
   namaPengirim: string;
   jumlah?: number;
+  /** Waktu bukti dikirim, penentu mata uang nominalnya. */
+  dikirim?: Date;
 }): Promise<boolean> {
   try {
     // Email pembayaran bersifat transaksional: tetap dikirim walau notifikasi
@@ -438,7 +440,7 @@ export async function notifyBatasBayarHabis(p: { nama: string; email: string; no
     subjek: "Segera selesaikan pembayaran aktivasi akun Anda",
     judul: "Aktivasi Akun Belum Dibayar",
     pesan: `Batas 24 jam untuk membayar aktivasi akun Anda telah berakhir dan bukti transfer belum kami terima.${
-      p.nominal ? `\n\nNominal aktivasi Anda: ${formatRupiah(p.nominal)}.` : ""
+      p.nominal ? `\n\nNominal aktivasi Anda: ${formatWon(p.nominal)}.` : ""
     }\n\nSegera selesaikan pembayaran agar akun aktif dan Anda bisa menikmati seluruh isi ruang member. Masuk ke halaman peserta lalu klik tombol "Aktivasi Ulang" untuk membuka kembali form pembayaran dengan waktu 24 jam yang baru.`,
     ctaLabel: "Masuk ke halaman peserta",
     ctaHref: "/login",

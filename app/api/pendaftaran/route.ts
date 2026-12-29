@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
         katsmSource: katsmSource ?? null,
         password: await bcrypt.hash(password, 10),
         tujuan: serializeTujuan(result.data.tujuan),
-        // Kode unik nominal (mis. 011 → Rp99.011) & batas bayar 24 jam sejak daftar.
+        // Kode unik nominal (mis. 11 → 9,911 won) & batas bayar 24 jam sejak daftar.
         kodeBayar,
         batasBayarAt: batasBayarDari(daftarPada),
       },

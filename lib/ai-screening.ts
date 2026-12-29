@@ -16,7 +16,7 @@ import { verifikasiPembayaran } from "@/lib/pembayaran-verifikasi";
  * AI hanya membaca data dari gambar. Keputusan menyetujui ada di kode:
  * semua syarat di bawah harus cocok, kalau tidak bukti tetap menunggu admin.
  *  1. Gambar adalah bukti transfer, dengan keyakinan >= 0.9
- *  2. Nominal = harga aktivasi + kode unik peserta (mis. 99.011), persis
+ *  2. Nominal = harga aktivasi + kode unik peserta (mis. 9,911), persis
  *  3. Nomor tujuan = rekening tujuan yang diatur admin
  *
  * Dinonaktifkan bila OPENAI_API_KEY belum diatur (semua bukti ke admin).
@@ -43,11 +43,11 @@ const MEDIA: Record<string, string> = {
   webp: "image/webp",
 };
 
-const PROMPT = `Ini gambar yang dikirim peserta sebagai bukti transfer.
+const PROMPT = `Ini gambar yang dikirim peserta sebagai bukti transfer, biasanya dari aplikasi bank Korea dan berbahasa Korea.
 Ambil data dari gambar dan jawab HANYA dengan JSON, tanpa teks lain:
 {"adalahBuktiTransfer": boolean, "nominal": number|null, "tujuanRekening": string|null, "berita": string|null, "yakin": number}
-- adalahBuktiTransfer: true hanya jika ini bukti transfer/struk transaksi bank atau e-wallet asli.
-- nominal: jumlah uang yang ditransfer dalam rupiah, angka saja, persis sampai digit terakhir (mis. 99055).
+- adalahBuktiTransfer: true hanya jika ini bukti transfer/struk transaksi bank atau aplikasi pembayaran asli.
+- nominal: jumlah uang yang ditransfer dalam won Korea (KRW/원), angka saja tanpa koma, persis sampai digit terakhir (mis. 9,955원 ditulis 9955). null jika mata uangnya bukan won.
 - tujuanRekening: nomor rekening atau nomor tujuan penerima, angka saja. null jika tidak terlihat.
 - berita: isi kolom berita/keterangan/catatan transfer. null jika tidak ada.
 - yakin: 0 sampai 1, seberapa yakin Anda bahwa datanya terbaca dan asli.
@@ -178,7 +178,7 @@ async function proses(pembayaranId: number): Promise<{ hasil: HasilAi; catatan: 
     }
 
     const rekening = await getRekening();
-    // Nominal harus persis harga + kode unik peserta (mis. 99.011). Kode unik ikut
+    // Nominal harus persis harga + kode unik peserta (mis. 9,911). Kode unik ikut
     // dicek lewat nominal, jadi tidak lagi dibaca dari berita transfer.
     const nominalHarus = nominalBayar(row.kodeBayar, await getHarga());
     const cocokNominal = row.jumlah === nominalHarus && hasil.nominal === nominalHarus;

@@ -42,7 +42,7 @@ import {
   usahaPerBidang,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
-import { formatRupiah } from "@/lib/pembayaran-konstanta";
+import { formatWon } from "@/lib/pembayaran-konstanta";
 import { FAQ_ITEMS, SITE_NAME } from "@/lib/site";
 
 // Harga diatur admin, jadi halaman disegarkan berkala.
@@ -108,7 +108,7 @@ function KartuIkon({ ikon: Ikon = Check, className = "", children }: { ikon?: Lu
 const usaha = usahaPerBidang.flatMap(([bidang, daftar]) => daftar.map(([nama, ket]) => ({ bidang, nama, ket })));
 
 export default async function LandingTiga() {
-  const harga = await getHarga().then(formatRupiah).catch(() => null);
+  const harga = await getHarga().then(formatWon).catch(() => null);
 
   return (
     <div className={`${switzer.className} tema-biru bg-[#030b1a] text-white`}>
@@ -615,7 +615,7 @@ export default async function LandingTiga() {
                   <>
                     <p className="text-lg font-medium">Biaya aktivasi</p>
                     <p className="mt-1 text-5xl font-medium tracking-[-0.045em] sm:text-6xl">{harga}</p>
-                    <p className="mt-3 leading-relaxed text-[#3a475c]">Saat transfer, nominalnya ditambah kode unik maksimal Rp99.</p>
+                    <p className="mt-3 leading-relaxed text-[#3a475c]">Saat transfer, nominalnya ditambah kode unik maksimal 99 won.</p>
                   </>
                 )}
                 <Centang butir={struk} warna="text-[#004ca9]" className="mb-8 mt-7 border-t border-[#00275a]/20 pt-7" />

@@ -17,7 +17,7 @@ export * from "./pembayaran-konstanta";
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Kode unik nominal baru (1–99, disimpan 2 digit, mis. "07" → Rp99.007), dipilih acak dari
+ * Kode unik nominal baru (1–99, disimpan 2 digit, mis. "07" → 9,907 won), dipilih acak dari
  * kode yang tidak sedang dipegang peserta lain yang belum aktif. Bila semua 99 kode terpakai,
  * kode acak tetap dipakai (bukti tetap terikat ke peserta yang mengunggahnya).
  */

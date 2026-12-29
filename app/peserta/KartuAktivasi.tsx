@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, CreditCard, X } from "lucide-react";
-import { formatRupiah, nominalBayar } from "@/lib/pembayaran-konstanta";
+import { formatWon, nominalBayar } from "@/lib/pembayaran-konstanta";
 import type { PembayaranRingkas } from "@/lib/pembayaran";
 import FormAktivasi from "@/app/pembayaran/FormAktivasi";
 import BatasBayarInfo, { useBatasBayar, type BatasBaru } from "@/app/pembayaran/BatasBayar";
@@ -64,7 +64,7 @@ export default function KartuAktivasi(props: Props) {
             </div>
             {!habis && (
               <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-                Transfer biaya layanan <b className="text-[#0b0f17] dark:text-slate-50">{formatRupiah(nominalBayar(kodeBayar, props.harga))}</b>{" "}
+                Transfer biaya layanan <b className="text-[#0b0f17] dark:text-slate-50">{formatWon(nominalBayar(kodeBayar, props.harga))}</b>{" "}
                 lalu unggah bukti transfer. Setelah admin memverifikasi, video, grup, dan jadwal
                 konsultasi lanjutan otomatis terbuka.
               </p>

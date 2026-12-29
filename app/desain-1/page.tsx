@@ -23,7 +23,7 @@ import {
   caraGabung,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
-import { formatRupiah } from "@/lib/pembayaran-konstanta";
+import { formatWon } from "@/lib/pembayaran-konstanta";
 import { FAQ_ITEMS, SITE_NAME } from "@/lib/site";
 
 // Harga diatur admin, jadi halaman disegarkan berkala.
@@ -65,7 +65,7 @@ function Centang({ className = "text-[#004ca9]" }: { className?: string }) {
 
 export default async function Desain1() {
   // Database tidak terjangkau: halaman tetap tampil, hanya tanpa harga.
-  const harga = await getHarga().then(formatRupiah).catch(() => null);
+  const harga = await getHarga().then(formatWon).catch(() => null);
 
   return (
     <div className={`${switzer.className} bg-white text-[#0b0f17]`}>
@@ -567,7 +567,7 @@ export default async function Desain1() {
                   <p className="font-semibold">Biaya aktivasi</p>
                   <p className="text-5xl font-extrabold tracking-[-0.04em]">{harga}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
-                    Saat transfer, nominalnya ditambah kode unik maksimal Rp99.
+                    Saat transfer, nominalnya ditambah kode unik maksimal 99 won.
                   </p>
                 </div>
               )}
