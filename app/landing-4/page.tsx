@@ -277,11 +277,16 @@ export default async function Home() {
             <h2 className={h2}>Dibina langsung oleh Kang Gilar dan belasan mentor bisnis!</h2>
             <P>Belajar dari praktisi. Dibimbing oleh mentor. Bertumbuh bersama komunitas.</P>
             <P>Kamu akan mendapatkan pembinaan dari:</P>
-            <figure className="relative mt-8 overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_38%,#4d9bf5_0%,#0f5fd0_45%,#003a86_100%)] pt-8">
-              <Image src="/mentor/gilar.webp" alt="Kang Gilar Budi Raharja" width={780} height={1140} sizes="360px" className="mx-auto -mb-20 block h-auto w-[82%] max-w-[360px]" />
-              <figcaption className="relative bg-[#00275a] px-5 py-6 text-center text-white">
-                <h3 className="text-2xl font-bold leading-tight tracking-[-0.02em]">Kang Gilar Budi Raharja</h3>
-                <p className="mt-2 text-balance text-lg leading-7 text-white/90">
+            <figure className="mt-8 overflow-hidden rounded-2xl bg-white px-5 pb-8 pt-8 text-center">
+              <div className="relative mx-auto max-w-[380px]">
+                <Image src="/mentor/gilar.webp" alt="Kang Gilar Budi Raharja" width={780} height={1140} sizes="380px" className="block h-auto w-full" />
+                {/* Bagian bawah foto: blur bertahap, lalu memudar ke putih */}
+                <div aria-hidden className="absolute -inset-x-5 -bottom-px h-[34%] backdrop-blur-[7px] [mask-image:linear-gradient(to_top,#000_35%,transparent)]" />
+                <div aria-hidden className="absolute -inset-x-5 -bottom-px h-[42%] bg-[linear-gradient(to_top,#fff_30%,rgba(255,255,255,.85)_46%,rgba(255,255,255,.4)_70%,transparent)]" />
+              </div>
+              <figcaption className="relative -mt-16">
+                <h3 className="text-2xl font-bold leading-9 tracking-[-0.015em] text-[#00275a]">Kang Gilar Budi Raharja</h3>
+                <p className="mt-1 text-balance text-lg font-medium leading-7 text-[#004ca9]">
                   Business Mentor, Founder &amp; Entrepreneur Indonesia-Korea
                 </p>
               </figcaption>
