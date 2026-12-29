@@ -4,8 +4,8 @@ import Image from "next/image";
 export default function Poster({ className = "" }: { className?: string }) {
   return (
     <Image
-      src="/poster-landing.webp"
-      alt="Poster Pulang Jadi Sajang bersama Kang Gilar Budi Raharja, Business Mentor & Founder: siapkan bisnisnya selagi di Korea, lewat meeting, training, coaching, dan mentoring."
+      src="/poster-kang-gilar.webp"
+      alt="Poster Pulang Jadi Sajang bersama Kang Gilar, Business Mentor & Founder: siapkan bisnisnya selagi di Korea, lewat meeting, training, coaching, dan mentoring."
       width={1600}
       height={2000}
       priority
