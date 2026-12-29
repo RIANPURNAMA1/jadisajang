@@ -32,7 +32,7 @@ export default function AuthShell({
     <div className={`${switzer.className} flex min-h-[100svh] flex-col bg-white text-[#0b0f17]`}>
       <nav aria-label="Navigasi utama" className="border-b border-slate-200 bg-white">
         <div className="flex h-[68px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <Link href="/" aria-label="Kembali ke beranda" className="shrink-0 rounded">
+          <Link href="/landing" aria-label="Kembali ke beranda" className="shrink-0 rounded">
             <Image src="/logo.png" alt="Akademi #JadiSajang" width={400} height={108} priority className="h-9 w-auto" />
           </Link>
           <Link

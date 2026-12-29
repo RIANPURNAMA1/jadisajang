@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   category: "business",
   alternates: {
-    canonical: "/",
+    canonical: "/landing",
   },
   robots: {
     index: true,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: SITE_URL,
+    url: `${SITE_URL}/landing`,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

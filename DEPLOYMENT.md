@@ -151,7 +151,7 @@ Build berhasil kalau berakhir dengan daftar halaman. Peringatan soal `Edge Runti
 cd /var/www/jadisajang
 pm2 start ecosystem.config.js
 pm2 save
-curl -I http://127.0.0.1:3200
+curl -I http://127.0.0.1:3200/landing
 ```
 
 Baris pertama harus `HTTP/1.1 200 OK`. Ketik `exit`, lalu supaya aplikasi hidup lagi setelah server restart, **[root]**:
@@ -230,7 +230,7 @@ certbot --nginx -d jadisajang.com -d www.jadisajang.com --redirect
 certbot renew --dry-run
 ```
 
-Buka https://jadisajang.com. Alamat `www` otomatis dialihkan ke sana.
+Buka https://jadisajang.com/landing (alamat utama `/` memang menampilkan 404 lalu mengarah ke sana). Alamat `www` otomatis dialihkan ke sana.
 
 ## 10. Pengaturan pertama di admin
 

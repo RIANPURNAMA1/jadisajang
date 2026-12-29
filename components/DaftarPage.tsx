@@ -576,7 +576,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function DaftarPage({
   onSubmit,
-  homeHref = "/",
+  homeHref = "/landing",
   rekomendasi,
 }: {
   /** Kotak "direkomendasikan oleh" (affiliate), tampil di tahap 1. */

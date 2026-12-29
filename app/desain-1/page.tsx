@@ -32,7 +32,7 @@ export const revalidate = 60;
 /** Desain beranda pertama, disimpan sebagai pembanding. Beranda yang dipakai: app/page.tsx. */
 export const metadata: Metadata = {
   title: { absolute: "Pulang Jadi Sajang (desain 1)" },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/landing" },
   // Isinya mirip beranda, jangan sampai dobel di Google.
   robots: { index: false, follow: false },
 };

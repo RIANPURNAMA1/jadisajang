@@ -6,7 +6,7 @@ import { KATSM_REF_COOKIE, KATSM_VID_COOKIE, bacaCookie, bersihkanRef, bersihkan
 
 /**
  * Mencatat perjalanan calon peserta yang datang dari link member KAT SM:
- *   lihat_lp    → beranda (/) terbuka
+ *   lihat_lp    → landing (/landing) terbuka
  *   klik_daftar → tautan ke /daftar diklik (dari halaman mana pun selain /daftar)
  *   buka_form   → /daftar terbuka
  *   mulai_isi   → kolom pertama form /daftar mulai diisi
@@ -59,7 +59,7 @@ export default function FunnelTracker() {
       const utm = new URLSearchParams(location.search).get("utm_source");
       if (utm) sessionStorage.setItem(UTM_KEY, utm.slice(0, 100));
     } catch { /* abaikan */ }
-    if (pathname === "/") kirim("lihat_lp");
+    if (pathname === "/landing") kirim("lihat_lp");
     else if (pathname === "/daftar") kirim("buka_form");
   }, [pathname]);
 

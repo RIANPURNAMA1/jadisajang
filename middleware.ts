@@ -20,7 +20,7 @@ const authMiddleware = auth((req) => {
 
   // Fitur affiliate sudah dihapus: tautan lama /afiliasi... diarahkan ke beranda.
   if (path === "/afiliasi" || path.startsWith("/afiliasi/")) {
-    return Response.redirect(new URL("/", nextUrl.origin));
+    return Response.redirect(new URL("/landing", nextUrl.origin));
   }
 
   const isAdminArea = path.startsWith("/admin");
@@ -61,7 +61,7 @@ const authMiddleware = auth((req) => {
 const AREA_AUTH = /^\/(admin|peserta|pembayaran|afiliasi|login)(\/|$)/;
 
 /**
- * Link affiliate KAT SM mendarat di beranda (?ref=KODE&vid=...). Simpan ke cookie agar kode
+ * Link affiliate KAT SM mendarat di / atau /landing (?ref=KODE&vid=...). Simpan ke cookie agar kode
  * tetap terbawa sampai form /daftar, walau calon peserta pindah-pindah halaman dulu.
  * Link terakhir yang diklik yang dipakai (sama dengan aturan komisi di KAT SM).
  */

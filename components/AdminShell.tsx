@@ -326,7 +326,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
                 <UserCircle2 className="h-4 w-4" /> Profil
               </Link>
               <Link
-                href="/"
+                href="/landing"
                 className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
               >
                 <Globe className="h-4 w-4" /> Website
