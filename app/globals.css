@@ -542,3 +542,7 @@ html {
   padding-bottom: var(--lengkung);
   border-radius: var(--lengkung) var(--lengkung) 0 0;
 }
+
+/* Landing 4: stabilo dan tombol */
+.surat-4 .stabilo { background: #ffd633; padding: 0.06em 0.22em; border-radius: 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.surat-4 .tombol-daftar { border-radius: 12px; padding: 16px; font-size: 1.125rem; line-height: 27px; font-weight: 700; color: #00275a; box-shadow: 0 14px 26px -14px rgba(214, 160, 0, 0.9); }
