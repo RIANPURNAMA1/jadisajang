@@ -59,7 +59,7 @@ export default function FunnelTracker() {
       const utm = new URLSearchParams(location.search).get("utm_source");
       if (utm) sessionStorage.setItem(UTM_KEY, utm.slice(0, 100));
     } catch { /* abaikan */ }
-    if (pathname === "/landing") kirim("lihat_lp");
+    if (/^\/landing(-[23])?$/.test(pathname)) kirim("lihat_lp");
     else if (pathname === "/daftar") kirim("buka_form");
   }, [pathname]);
 

@@ -12,11 +12,15 @@ import {
   cocok,
   isiKepala,
   jalur,
+  kekuatanLengkap,
+  logoUsaha,
   pendampingan,
+  pengantarJalur,
   pertanyaan,
   struk,
   tahapan,
   target,
+  usahaPerBidang,
 } from "@/lib/naskah-beranda";
 import { getHarga } from "@/lib/pembayaran";
 import { formatRupiah } from "@/lib/pembayaran-konstanta";
@@ -53,52 +57,6 @@ function JsonLd({ data }: { data: object }) {
     />
   );
 }
-
-const usahaPerBidang: [string, [string, string][]][] = [
-  ["Makanan", [["JavaGogi", "Bisnis makanan, daging, dan produk Indonesia di Korea."]]],
-  ["Pengiriman", [["Ansan Express", "Layanan pengiriman Korea-Indonesia."]]],
-  [
-    "Produk halal",
-    [
-      ["Halalmart", "Perdagangan produk halal dan kebutuhan Indonesia."],
-      ["Halal-Easy", "Platform pencarian produk dan layanan halal."],
-    ],
-  ],
-  ["Perjalanan", [["Ansan Ticket", "Layanan tiket dan perjalanan."]]],
-];
-
-// Versi lengkap; desain 1 memakai ringkasannya di lib/naskah-beranda.ts.
-const kekuatanLengkap: [string, string[]][] = [
-  ["Mentor berpengalaman", [
-    "Tidak berjalan sendirian. Mendapatkan arahan dari praktisi dan mentor yang memiliki pengalaman membangun serta membina bisnis.",
-  ]],
-  ["Komunitas besar dan terus bertumbuh", [
-    "Bergabung dengan jaringan pengusaha dan calon pengusaha di berbagai wilayah Indonesia dan mancanegara.",
-    "Ada lingkungan untuk belajar, berbagi pengalaman, berkolaborasi, dan saling mendukung.",
-  ]],
-  ["Produk handal dengan pasar internasional", [
-    "Tidak perlu menghabiskan waktu bertahun-tahun menciptakan produk sendiri. Tersedia produk yang telah dikembangkan, memiliki kualitas, dan diterima di berbagai pasar dunia.",
-    "Kamu bisa fokus mempelajari cara memasarkan dan mengembangkan bisnis.",
-  ]],
-  ["Brand yang sudah kuat", [
-    "Tidak harus membangun brand dari nol. Manfaatkan kekuatan brand, reputasi, dan identitas produk yang telah dikembangkan untuk mempercepat proses membangun bisnis.",
-  ]],
-  ["Perusahaan yang legal", [
-    "Bisnis didukung perusahaan dengan legalitas dan struktur usaha yang jelas. Kamu tidak harus membangun seluruh infrastruktur perusahaan sendiri dari awal.",
-  ]],
-  ["Business tools yang handal", [
-    "Tersedia perangkat dan aplikasi pendukung bisnis untuk membantu aktivitas operasional, pemasaran, pengelolaan jaringan, dan pengembangan usaha.",
-    "Business tools terus mengalami pemutakhiran agar semakin relevan dengan kebutuhan dan perkembangan bisnis.",
-  ]],
-  ["Support system siap pakai", [
-    "Mulai dari panduan bisnis, sistem pemasaran, pelatihan, komunitas, hingga dukungan mentor. Kamu tidak harus merancang semua sistem dari nol.",
-  ]],
-];
-
-const pengantarJalur: Record<string, string> = {
-  Online: "Kamu bisa membangun dan mengembangkan bisnis melalui:",
-  Offline: "Kamu juga bisa mengembangkan bisnis melalui:",
-};
 
 // Skala huruf: judul 24/36, isi 18/27, daftar 16, isi kartu 13. Sama di HP dan desktop.
 const h2 = "text-balance text-center text-2xl font-bold leading-9";
@@ -306,7 +264,10 @@ export default async function Home() {
                   <legend className="mx-auto px-3 font-semibold text-slate-600">{bidang}</legend>
                   <div className={`grid gap-5 text-center ${usaha.length > 1 ? "sm:grid-cols-2" : ""}`}>
                     {usaha.map(([nama, isi]) => (
-                      <div key={nama}>
+                      <div key={nama} className="self-end">
+                        {logoUsaha[nama] && (
+                          <Image {...logoUsaha[nama]} alt="" className="mx-auto mb-3 mt-1 h-24 w-auto object-contain" />
+                        )}
                         <p className="text-lg font-bold leading-[27px]">{nama}</p>
                         <p className="mt-1 text-balance leading-6 text-slate-700">{isi}</p>
                       </div>
