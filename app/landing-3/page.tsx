@@ -19,6 +19,7 @@ import {
 import { switzer } from "@/app/fonts/switzer";
 import BilahDaftar from "@/components/beranda/BilahDaftar";
 import BolaDunia from "@/components/beranda/BolaDunia";
+import FotoLatar from "@/components/beranda/FotoLatar";
 import GerakMasuk from "@/components/beranda/GerakMasuk";
 import Geser from "@/components/beranda/Geser";
 import NavFoto from "@/components/beranda/NavFoto";
@@ -132,7 +133,7 @@ export default async function LandingTiga() {
         <div id="hero" className="relative flex min-h-[100svh] items-end overflow-hidden">
           {/* Di HP fotonya hanya mengisi bagian atas: kalau dipaksa setinggi layar, ia diperbesar berlebihan dan pecah. */}
           <div aria-hidden className="absolute inset-x-0 top-0 h-[56svh] md:h-full">
-            <Image src="/kegiatan/aula-hd.webp" alt="" fill priority quality={95} sizes="max(100vw, 178vh)" className="foto-masuk object-cover object-[62%_50%] md:object-[35%_50%]" />
+            <FotoLatar nama="aula" utama sizes="max(100vw, 178vh)" className="foto-masuk object-cover md:object-[35%_50%]" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#030b1a] via-[#030b1a]/55 to-[#030b1a]/25 md:via-[#030b1a]/75 md:to-[#030b1a]/30" />
           </div>
           <div className={`${wadah} relative pb-14 pt-28 lg:pb-20`}>
@@ -235,7 +236,7 @@ export default async function LandingTiga() {
         <section id="program" className="scroll-mt-16">
           <div className="relative -mt-10 flex min-h-[74svh] md:min-h-[88svh] items-end overflow-hidden lg:-mt-20">
             <div aria-hidden className="absolute inset-x-0 top-0 h-[52svh] md:h-full">
-              <Image data-foto-masuk src="/kegiatan/kelas-hd.webp" alt="" fill quality={95} sizes="max(100vw, 140vh)" className="object-cover object-[45%_40%]" />
+              <FotoLatar nama="kelas" sizes="max(100vw, 157vh)" className="object-cover md:object-[45%_40%]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030b1a] via-[#030b1a]/40 to-transparent" />
               {/* Sisi atas foto muncul perlahan dari latar bagian sebelumnya */}
               <div className="absolute inset-x-0 top-0 h-[45%] bg-[linear-gradient(180deg,#030b1a_0%,rgba(3,11,26,.88)_18%,rgba(3,11,26,.55)_45%,rgba(3,11,26,.2)_75%,transparent_100%)]" />
