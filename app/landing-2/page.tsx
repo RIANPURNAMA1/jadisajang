@@ -53,11 +53,12 @@ function Miring({ children }: { children: ReactNode }) {
   return <em className="font-serif font-normal tracking-[-0.02em]">{children}</em>;
 }
 
-function Tombol({ href = "/daftar", children }: { href?: string; children: ReactNode }) {
+/** panjang: di HP hurufnya menyesuaikan lebar layar, supaya kalimatnya tetap satu baris. */
+function Tombol({ href = "/daftar", panjang = false, children }: { href?: string; panjang?: boolean; children: ReactNode }) {
   return (
-    <a href={href} className="tombol-daftar !rounded !whitespace-normal text-center">
+    <a href={href} className={`tombol-daftar !rounded !whitespace-nowrap text-center ${panjang ? "max-sm:w-full max-sm:!px-4 max-sm:!text-[clamp(12px,3.9vw,16px)]" : ""}`}>
       {children}
-      <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+      <ArrowRight className={`h-5 w-5 shrink-0 ${panjang ? "max-sm:hidden" : ""}`} aria-hidden />
     </a>
   );
 }
@@ -193,7 +194,7 @@ export default async function LandingDua() {
                   Bukan sekadar pulang membawa uang hasil kerja. Tetapi pulang membawa{" "}
                   <span className="stabilo">mesin penghasilan untuk masa depan.</span>
                 </p>
-                <div className="mt-7"><Tombol>Oke, saya mau siap sebelum pulang!</Tombol></div>
+                <div className="mt-7"><Tombol panjang>Oke, saya mau siap sebelum pulang!</Tombol></div>
               </div>
             </div>
           </div>
@@ -340,7 +341,7 @@ export default async function LandingDua() {
               kiri={
                 <>
                   <h3 className={h2}>Didukung <Miring>belasan mentor lainnya!</Miring></h3>
-                  <div className="mt-8 hidden lg:block"><Tombol>Saya mau dibimbing Kang Gilar!</Tombol></div>
+                  <div className="mt-8 hidden lg:block"><Tombol panjang>Saya mau dibimbing Kang Gilar!</Tombol></div>
                 </>
               }
             >
@@ -357,7 +358,7 @@ export default async function LandingDua() {
                 Kamu memiliki tempat untuk bertanya, berdiskusi, mengevaluasi, mencari solusi, dan
                 mengembangkan strategi.
               </p>
-              <div className="pt-3 lg:hidden"><Tombol>Saya mau dibimbing Kang Gilar!</Tombol></div>
+              <div className="pt-3 lg:hidden"><Tombol panjang>Saya mau dibimbing Kang Gilar!</Tombol></div>
             </DuaKolom>
           </div>
         </section>
@@ -566,7 +567,7 @@ export default async function LandingDua() {
                   Pelajari bagaimana mentor, komunitas, produk, brand, perusahaan, business tools, dan
                   support system JadiSajang.com dapat membantumu mempersiapkan bisnis di Indonesia.
                 </p>
-                <div className="mt-7"><Tombol href="#biaya">Lihat peluang &amp; cara bergabung sekarang</Tombol></div>
+                <div className="mt-7"><Tombol panjang href="#biaya">Lihat peluang &amp; cara bergabung sekarang</Tombol></div>
                 <p className="mt-6 font-semibold leading-relaxed">
                   Jangan tunggu kontrak kerja selesai. Masa depanmu mulai dipersiapkan hari ini.
                 </p>

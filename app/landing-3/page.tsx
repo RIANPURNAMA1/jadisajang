@@ -67,9 +67,10 @@ const gelap = "text-lg leading-[1.65] text-[#b4c3da]";
 const terang = "text-lg leading-[1.65] text-[#3a475c]";
 const kartu = "rounded-2xl border border-white/10 bg-gradient-to-br from-[#0d2550] to-[#071630]";
 
-function Tombol({ href = "/daftar", children }: { href?: string; children: ReactNode }) {
+/** panjang: di HP tombol selebar layar dan hurufnya menyesuaikan, supaya kalimatnya tetap satu baris. */
+function Tombol({ href = "/daftar", panjang = false, children }: { href?: string; panjang?: boolean; children: ReactNode }) {
   return (
-    <a href={href} className="tombol-daftar !rounded-full !px-8 !whitespace-normal text-center">
+    <a href={href} className={`tombol-daftar !rounded-full !whitespace-nowrap text-center ${panjang ? "max-sm:w-full max-sm:!px-4 max-sm:!text-[clamp(12px,3.9vw,16px)] sm:!px-8" : "!px-8"}`}>
       {children}
     </a>
   );
@@ -199,7 +200,7 @@ export default async function LandingTiga() {
                   Bukan sekadar pulang membawa uang hasil kerja. Tetapi pulang membawa{" "}
                   <span className="stabilo">mesin penghasilan untuk masa depan.</span>
                 </p>
-                <div className="mt-7"><Tombol>Oke, saya mau siap sebelum pulang!</Tombol></div>
+                <div className="mt-7"><Tombol panjang>Oke, saya mau siap sebelum pulang!</Tombol></div>
               </div>
             </div>
           </div>
@@ -385,7 +386,7 @@ export default async function LandingTiga() {
                   mengembangkan strategi.
                 </p>
               </div>
-              <div className="mt-8"><Tombol>Saya mau dibimbing Kang Gilar!</Tombol></div>
+              <div className="mt-8"><Tombol panjang>Saya mau dibimbing Kang Gilar!</Tombol></div>
             </div>
           </div>
         </section>
@@ -596,7 +597,7 @@ export default async function LandingTiga() {
                   Pelajari bagaimana mentor, komunitas, produk, brand, perusahaan, business tools, dan
                   support system JadiSajang.com dapat membantumu mempersiapkan bisnis di Indonesia.
                 </p>
-                <div className="mt-7"><Tombol href="#biaya">Lihat peluang &amp; cara bergabung sekarang</Tombol></div>
+                <div className="mt-7"><Tombol panjang href="#biaya">Lihat peluang &amp; cara bergabung sekarang</Tombol></div>
                 <p className="mt-6 font-semibold leading-relaxed">
                   Jangan tunggu kontrak kerja selesai. Masa depanmu mulai dipersiapkan hari ini.
                 </p>

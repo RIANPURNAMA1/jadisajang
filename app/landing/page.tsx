@@ -62,9 +62,9 @@ function JsonLd({ data }: { data: object }) {
 const h2 = "text-balance text-center text-2xl font-bold leading-9";
 const teks = "text-lg leading-[27px]";
 
-function Tombol({ children }: { children: ReactNode }) {
+function Tombol({ panjang = false, children }: { panjang?: boolean; children: ReactNode }) {
   return (
-    <a href="/daftar" className="tombol-daftar mt-6 w-full !whitespace-normal text-center">
+    <a href="/daftar" className={`tombol-daftar mt-6 w-full !whitespace-nowrap text-center ${panjang ? "max-sm:!px-3 max-sm:!text-[clamp(13px,4.2vw,18px)]" : ""}`}>
       {children}
     </a>
   );
@@ -180,7 +180,7 @@ export default async function Home() {
               Bukan sekadar pulang membawa uang hasil kerja. Tetapi pulang membawa{" "}
               <span className="stabilo">mesin penghasilan untuk masa depan.</span>
             </Tegas>
-            <Tombol>Oke, saya mau siap sebelum pulang!</Tombol>
+            <Tombol panjang>Oke, saya mau siap sebelum pulang!</Tombol>
           </section>
 
           <section>
@@ -315,7 +315,7 @@ export default async function Home() {
               Kamu memiliki tempat untuk bertanya, berdiskusi, mengevaluasi, mencari solusi, dan
               mengembangkan strategi.
             </P>
-            <Tombol>Saya mau dibimbing Kang Gilar!</Tombol>
+            <Tombol panjang>Saya mau dibimbing Kang Gilar!</Tombol>
           </section>
 
           <section id="kekuatan">
@@ -479,7 +479,7 @@ export default async function Home() {
               Pelajari bagaimana mentor, komunitas, produk, brand, perusahaan, business tools, dan
               support system JadiSajang.com dapat membantumu mempersiapkan bisnis di Indonesia.
             </p>
-            <a href="#biaya" className="tombol-daftar mt-8 w-full !whitespace-normal text-center">
+            <a href="#biaya" className="tombol-daftar mt-8 w-full !whitespace-nowrap text-center max-sm:!px-3 max-sm:!text-[clamp(13px,4.2vw,18px)]">
               Lihat peluang &amp; cara bergabung sekarang
             </a>
             <p className="mt-6 text-balance font-semibold leading-7">
